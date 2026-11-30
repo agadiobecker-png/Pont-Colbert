@@ -14,34 +14,7 @@
       content="Animation interactive 3D et simulation pédagogique consacrées au fonctionnement hydraulique du pont Colbert de Dieppe."
     />
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
     <style>
-      :root {
-        --bg-night: #050a14;
-        --panel-bg: rgba(7, 16, 33, 0.93);
-        --panel-sub: rgba(15, 28, 54, 0.92);
-        --border-hair: rgba(255, 255, 255, 0.14);
-        --text-main: #f8fafc;
-        --text-soft: #cbd5e1;
-        --text-muted: #94a3b8;
-        --cmd-green: #16a34a;
-        --cmd-green-hover: #22c55e;
-        --cmd-orange: #f59e0b;
-        --cmd-orange-hover: #fbbf24;
-        --cmd-red: #dc2626;
-        --cmd-red-hover: #ef4444;
-        --sky-accent: #38bdf8;
-        --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
-        --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-      }
-
       *,
       *::before,
       *::after {
@@ -55,30 +28,8 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background-color: var(--bg-night);
-        color: var(--text-main);
-        font-family: var(--font-sans);
-        -webkit-font-smoothing: antialiased;
+        background-color: #050a14;
         user-select: none;
-      }
-
-      button {
-        font-family: inherit;
-        color: inherit;
-        border: none;
-        background: none;
-        cursor: pointer;
-      }
-
-      button:disabled {
-        opacity: 0.42;
-        cursor: not-allowed;
-      }
-
-      button:focus-visible,
-      input:focus-visible {
-        outline: 2px solid var(--cmd-orange);
-        outline-offset: 2px;
       }
 
       #canvas-mount {
@@ -86,638 +37,11 @@
         inset: 0;
         z-index: 0;
       }
-
-      /* Top 3-zone Bar */
-      .topbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 30;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.5rem;
-        padding: 0.7rem 1.25rem;
-        background: rgba(5, 10, 20, 0.9);
-        border-bottom: 1px solid var(--border-hair);
-      }
-
-      .brand-btn {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 0.95rem;
-        letter-spacing: -0.01em;
-        color: #ffffff;
-        white-space: nowrap;
-        flex-shrink: 0;
-        transition: color 0.15s ease;
-      }
-
-      .brand-btn:hover {
-        color: var(--cmd-orange-hover);
-      }
-
-      .nav-links {
-        display: none;
-        align-items: center;
-        gap: 1.4rem;
-        font-size: 0.85rem;
-        font-weight: 500;
-        color: var(--text-soft);
-      }
-
-      @media (min-width: 820px) {
-        .nav-links {
-          display: flex;
-        }
-      }
-
-      .nav-link {
-        white-space: nowrap;
-        flex-shrink: 0;
-        padding: 0.25rem 0;
-        transition: color 0.15s ease;
-      }
-
-      .nav-link:hover {
-        color: #ffffff;
-      }
-
-      .nav-link.active {
-        color: var(--cmd-orange-hover);
-        text-decoration: underline;
-        text-underline-offset: 5px;
-      }
-
-      .audio-btn {
-        min-height: 36px;
-        padding: 0.35rem 0.75rem;
-        border-radius: 0.5rem;
-        background: #0f172a;
-        border: 1px solid var(--border-hair);
-        font-size: 0.78rem;
-        font-weight: 500;
-        color: var(--text-soft);
-        display: flex;
-        align-items: center;
-        gap: 0.45rem;
-        white-space: nowrap;
-        flex-shrink: 0;
-        transition: background-color 0.15s ease;
-      }
-
-      .audio-btn:hover {
-        background: #1e293b;
-        color: #ffffff;
-      }
-
-      /* Overlay Container */
-      .hud-layer {
-        pointer-events: none;
-        position: fixed;
-        inset: 0;
-        z-index: 20;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 4.1rem 1rem 1rem;
-      }
-
-      @media (min-width: 640px) {
-        .hud-layer {
-          padding: 4.3rem 1.5rem 1.25rem;
-        }
-      }
-
-      .hud-layer.home-mode {
-        justify-content: flex-end;
-      }
-
-      .hud-layer.final-mode {
-        justify-content: center;
-        align-items: center;
-      }
-
-      .interactive-box {
-        pointer-events: auto;
-      }
-
-      .card {
-        background: var(--panel-bg);
-        border: 1px solid var(--border-hair);
-        border-radius: 1rem;
-        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
-      }
-
-      /* Home Hero Card */
-      .hero-card {
-        max-width: 42rem;
-        padding: 1.5rem 1.75rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.95rem;
-      }
-
-      .hero-subtitle {
-        margin: 0;
-        font-size: 0.85rem;
-        font-weight: 500;
-        color: var(--cmd-orange-hover);
-      }
-
-      .hero-title {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-        font-weight: 700;
-        line-height: 1.15;
-        color: #ffffff;
-        text-wrap: balance;
-      }
-
-      .hero-text {
-        margin: 0;
-        font-size: 0.95rem;
-        line-height: 1.6;
-        color: var(--text-soft);
-      }
-
-      .btn-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        align-items: center;
-      }
-
-      .btn-primary-green {
-        min-height: 46px;
-        padding: 0.7rem 1.25rem;
-        border-radius: 0.7rem;
-        background: var(--cmd-green);
-        color: #ffffff;
-        font-size: 0.84rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-        transition: background-color 0.15s ease;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.45rem;
-      }
-
-      .btn-primary-green:hover:not(:disabled) {
-        background: var(--cmd-green-hover);
-      }
-
-      .btn-primary-orange {
-        min-height: 46px;
-        padding: 0.7rem 1.25rem;
-        border-radius: 0.7rem;
-        background: var(--cmd-orange);
-        color: #090d16;
-        font-size: 0.84rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-        transition: background-color 0.15s ease;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.45rem;
-      }
-
-      .btn-primary-orange:hover:not(:disabled) {
-        background: var(--cmd-orange-hover);
-      }
-
-      .btn-primary-red {
-        min-height: 46px;
-        padding: 0.7rem 1.25rem;
-        border-radius: 0.7rem;
-        background: var(--cmd-red);
-        color: #ffffff;
-        font-size: 0.84rem;
-        font-weight: 700;
-        white-space: nowrap;
-        transition: background-color 0.15s ease;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.45rem;
-      }
-
-      .btn-primary-red:hover:not(:disabled) {
-        background: var(--cmd-red-hover);
-      }
-
-      .btn-neutral {
-        min-height: 42px;
-        padding: 0.55rem 0.95rem;
-        border-radius: 0.65rem;
-        background: #132038;
-        border: 1px solid var(--border-hair);
-        color: var(--text-main);
-        font-size: 0.8rem;
-        font-weight: 600;
-        white-space: nowrap;
-        transition: background-color 0.15s ease;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-      }
-
-      .btn-neutral:hover:not(:disabled) {
-        background: #1e3154;
-      }
-
-      .btn-done {
-        background: rgba(22, 163, 74, 0.24) !important;
-        border: 1px solid rgba(74, 222, 128, 0.55) !important;
-        color: #dcfce7 !important;
-      }
-
-      .btn-done-red {
-        background: rgba(220, 38, 38, 0.28) !important;
-        border: 1px solid rgba(248, 113, 113, 0.65) !important;
-        color: #fee2e2 !important;
-      }
-
-      .hero-footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding-top: 0.85rem;
-        border-top: 1px solid var(--border-hair);
-        font-size: 0.78rem;
-        color: var(--text-soft);
-      }
-
-      .text-link {
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        color: var(--text-soft);
-        font-size: 0.78rem;
-      }
-
-      .text-link:hover {
-        color: #ffffff;
-      }
-
-      /* Top Info Row inside Modes */
-      .top-info-row {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        align-items: flex-start;
-        justify-content: space-between;
-      }
-
-      @media (min-width: 960px) {
-        .top-info-row {
-          flex-direction: row;
-        }
-      }
-
-      .caption-card {
-        max-width: 38rem;
-        padding: 0.85rem 1.1rem;
-      }
-
-      .inspector-card {
-        width: 100%;
-        max-width: 21rem;
-        padding: 0.85rem 1.1rem;
-        border-color: rgba(245, 158, 11, 0.45);
-      }
-
-      .kicker {
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: var(--cmd-orange-hover);
-        margin-bottom: 0.25rem;
-      }
-
-      .card-title {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: 1.1rem;
-        font-weight: 700;
-        color: #ffffff;
-      }
-
-      .card-body {
-        margin: 0.35rem 0 0;
-        font-size: 0.84rem;
-        line-height: 1.5;
-        color: var(--text-soft);
-      }
-
-      .card-note {
-        margin: 0.35rem 0 0;
-        font-size: 0.76rem;
-        line-height: 1.45;
-        color: var(--text-muted);
-      }
-
-      /* Feedback Banner */
-      .feedback-box {
-        margin-top: 0.55rem;
-        padding: 0.55rem 0.75rem;
-        border-radius: 0.55rem;
-        font-size: 0.78rem;
-        line-height: 1.45;
-        border: 1px solid var(--border-hair);
-        background: rgba(15, 23, 42, 0.9);
-      }
-
-      .feedback-box.warning {
-        background: rgba(124, 45, 18, 0.65);
-        border-color: rgba(251, 146, 60, 0.55);
-        color: #ffedd5;
-      }
-
-      .feedback-box.success {
-        background: rgba(6, 78, 59, 0.65);
-        border-color: rgba(52, 211, 153, 0.5);
-        color: #d1fae5;
-      }
-
-      /* Collapsible Bottom Dock */
-      .dock-wrap {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-      }
-
-      .dock-toggle {
-        padding: 0.35rem 0.9rem;
-        border-radius: 0.55rem 0.55rem 0 0;
-        background: rgba(10, 19, 38, 0.95);
-        border: 1px solid var(--border-hair);
-        border-bottom: none;
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: var(--text-soft);
-      }
-
-      .dock-toggle:hover {
-        color: #ffffff;
-      }
-
-      .dock-panel {
-        width: 100%;
-        max-width: 60rem;
-        padding: 0.9rem 1rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-
-      .seg-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.25rem;
-        padding: 0.25rem;
-        border-radius: 0.6rem;
-        background: #0b1426;
-        border: 1px solid var(--border-hair);
-      }
-
-      .seg-btn {
-        padding: 0.38rem 0.65rem;
-        border-radius: 0.45rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: var(--text-soft);
-        white-space: nowrap;
-      }
-
-      .seg-btn.active {
-        background: var(--cmd-orange);
-        color: #090d16;
-      }
-
-      .chip-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-        align-items: center;
-        padding-bottom: 0.6rem;
-        border-bottom: 1px solid var(--border-hair);
-      }
-
-      .chip-btn {
-        padding: 0.35rem 0.65rem;
-        border-radius: 0.45rem;
-        font-size: 0.75rem;
-        font-weight: 600;
-        background: #132038;
-        border: 1px solid var(--border-hair);
-        color: var(--text-soft);
-        white-space: nowrap;
-      }
-
-      .chip-btn.active {
-        background: var(--cmd-orange);
-        color: #090d16;
-        border-color: var(--cmd-orange);
-      }
-
-      .grid-4 {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.5rem;
-      }
-
-      @media (min-width: 640px) {
-        .grid-4 {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-      }
-
-      .grid-3 {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-      }
-
-      @media (min-width: 640px) {
-        .grid-3 {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-      }
-
-      .progress-strip {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.75rem;
-        color: var(--text-muted);
-      }
-
-      .progress-bars {
-        flex: 1;
-        display: flex;
-        gap: 0.25rem;
-      }
-
-      .progress-seg {
-        flex: 1;
-        height: 7px;
-        border-radius: 999px;
-        background: #1e293b;
-      }
-
-      .progress-seg.done {
-        background: var(--cmd-green);
-      }
-
-      .progress-seg.current {
-        background: var(--cmd-orange);
-      }
-
-      .mono-num {
-        font-family: var(--font-mono);
-        font-variant-numeric: tabular-nums;
-      }
-
-      /* Hydraulic Piston Bench */
-      .piston-bench {
-        border-radius: 0.75rem;
-        background: #081224;
-        border: 1px solid var(--border-hair);
-        padding: 0.75rem;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 0.85rem;
-        align-items: center;
-      }
-
-      @media (min-width: 720px) {
-        .piston-bench {
-          grid-template-columns: 1.35fr 1fr;
-        }
-      }
-
-      .piston-svg-wrap {
-        height: 145px;
-        border-radius: 0.55rem;
-        background: #040914;
-        border: 1px solid var(--border-hair);
-        padding: 0.35rem;
-      }
-
-      input[type='range'] {
-        width: 100%;
-        accent-color: var(--sky-accent);
-        cursor: pointer;
-      }
-
-      /* Modal */
-      .modal-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 50;
-        background: rgba(0, 0, 0, 0.78);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 1rem;
-      }
-
-      .modal-backdrop.open {
-        display: flex;
-      }
-
-      .modal-box {
-        width: 100%;
-        max-width: 46rem;
-        max-height: 86vh;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        background: #091326;
-        border: 1px solid var(--border-hair);
-        border-radius: 1rem;
-      }
-
-      .modal-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.9rem 1.25rem;
-        border-bottom: 1px solid var(--border-hair);
-      }
-
-      .modal-body {
-        padding: 1.25rem;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-
-      .info-item {
-        border-radius: 0.75rem;
-        background: var(--panel-sub);
-        border: 1px solid var(--border-hair);
-        padding: 0.95rem 1rem;
-      }
-
-      .hidden {
-        display: none !important;
-      }
     </style>
   </head>
 
   <body>
-    <!-- Full-Viewport 3D Canvas -->
     <div id="canvas-mount"></div>
-
-    <!-- Top Navigation Bar -->
-    <header class="topbar">
-      <button type="button" class="brand-btn" data-action="go-home">
-        DANS LA PEAU D'UN PONTIER
-      </button>
-
-      <nav class="nav-links" aria-label="Navigation principale">
-        <button type="button" class="nav-link" data-nav="learn">Fonctionnement</button>
-        <button type="button" class="nav-link" data-nav="game">Devenir pontier</button>
-        <button type="button" class="nav-link" data-nav="explore">Explorer en 3D</button>
-        <button type="button" class="nav-link" data-modal="roles">Pontiers</button>
-        <button type="button" class="nav-link" data-modal="facts">Le saviez-vous ?</button>
-      </nav>
-
-      <button type="button" id="btn-audio" class="audio-btn" aria-label="Activer ou couper le son">
-        <span id="audio-label">Son coupé</span>
-      </button>
-    </header>
-
-    <!-- Dynamic HUD Layer -->
-    <div id="hud-root" class="hud-layer home-mode"></div>
-
-    <!-- Knowledge Modal (Rôles des pontiers & Le saviez-vous ?) -->
-    <div id="knowledge-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-      <div class="modal-box">
-        <div class="modal-head">
-          <div class="seg-group">
-            <button type="button" class="seg-btn" id="tab-roles">Les rôles des pontiers</button>
-            <button type="button" class="seg-btn" id="tab-facts">Le saviez-vous ?</button>
-          </div>
-          <button type="button" id="modal-close" class="btn-neutral" style="min-height: 36px; padding: 0.35rem 0.75rem">
-            Fermer
-          </button>
-        </div>
-        <div id="modal-content" class="modal-body"></div>
-      </div>
-    </div>
 
     <script>
       (async function initPontColbertApp() {
@@ -727,589 +51,73 @@
           import('https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js'),
         ]);
 
-      /* =========================================================================
-         1. DONNÉES HISTORIQUES ET PÉDAGOGIQUES AUTHENTIQUES (PONT COLBERT, DIEPPE)
-         ========================================================================= */
-      const APP_IDENTITY = {
-        subtitle: '« Le pont Colbert : une mécanique extraordinaire au cœur du port de Dieppe »',
-        heroTitle: 'LE PONT COLBERT : À VOUS DE MANŒUVRER !',
-        heroText:
-          "À Dieppe, il existe un pont extraordinaire. Depuis 1889, il permet aux habitants de traverser le chenal et aux bateaux de rejoindre les bassins du port. Mais comment un pont aussi lourd peut-il tourner ? Entrez dans la cabine et découvrez le métier de pontier.",
-        signatureHome: 'ECO2NATURE – Observer, comprendre, découvrir.',
-        signatureFinal: 'ECO2NATURE – Le patrimoine, la science et la mer à portée de tous.',
-        finalMessage:
-          "Bravo ! Vous venez de découvrir le travail des pontiers et le fonctionnement d'un ouvrage exceptionnel du patrimoine dieppois. Derrière ce pont que nous empruntons chaque jour se cache une mécanique ingénieuse, entretenue et transmise depuis des générations.",
-      };
-
-      const MACHINERY_PARTS = {
-        pivot: {
-          id: 'pivot',
-          name: 'Le pivot central et sa presse',
-          shortLabel: 'Pivot central',
-          role: 'Axe vertical principal autour duquel pivote tout le tablier métallique.',
-          detail:
-            "Situé sous le point d'équilibre entre la grande volée et la culasse, le pivot central supporte la rotation du pont. Une presse hydraulique centrale soulève légèrement l'ouvrage pour le dégager de ses appuis fixes.",
-          tag: 'Documenté',
-          focus: [0, -1.0, 0],
-          cam: [12, 2.5, 13],
-        },
-        appuis: {
-          id: 'appuis',
-          name: 'Les appuis et calages fixes',
-          shortLabel: 'Appuis de rive',
-          role: 'Maintiennent le pont stable et rigide lorsque la route est ouverte à la circulation.',
-          detail:
-            "Lorsque le pont est fermé, les extrémités reposent sur des appuis solides côté centre-ville et côté Pollet. Avant de tourner, le pont doit être libéré de ces calages pour éviter tout frottement.",
-          tag: 'Documenté',
-          focus: [-45, -0.5, 0],
-          cam: [-32, 3.5, 15],
-        },
-        galets: {
-          id: 'galets',
-          name: 'Les galets et les rails circulaires',
-          shortLabel: 'Galets & rails',
-          role: 'Répartissent la charge et guident la rotation horizontale de la culasse.',
-          detail:
-            "Disposés en couronne autour du massif central sur un chemin de roulement circulaire, ces galets métalliques assurent la stabilité de la structure de plus de 800 tonnes pendant son pivotement.",
-          tag: 'Documenté',
-          focus: [4, -0.5, 4],
-          cam: [16, 2.5, 14],
-        },
-        verins: {
-          id: 'verins',
-          name: 'Les vérins hydrauliques',
-          shortLabel: 'Vérins hydrauliques',
-          role: 'Transforment la pression de l’eau en poussée mécanique pour soulever et faire tourner le pont.',
-          detail:
-            "Le dispositif historique de Fives-Lille combine des presses verticales (soulèvement et basculement) et des vérins moteurs horizontaux actionnant la chaîne de rotation autour du tambour central.",
-          tag: 'Documenté',
-          focus: [6, -1.0, -3],
-          cam: [18, 2.2, -13],
-        },
-        circuits: {
-          id: 'circuits',
-          name: 'Les circuits hydrauliques à eau sous pression',
-          shortLabel: 'Circuits hydrauliques',
-          role: "Acheminent l'eau douce sous pression jusqu'aux différents vérins.",
-          detail:
-            "L'eau est presque incompressible : mise sous pression, elle transmet fidèlement la force dans des conduites rigides jusqu'aux presses. Ce principe hydraulique d'origine fait la singularité du pont Colbert.",
-          tag: 'Documenté',
-          focus: [8, -1.8, 2],
-          cam: [20, 3.2, 11],
-        },
-        commande: {
-          id: 'commande',
-          name: 'Le système de commande et la cabine',
-          shortLabel: 'Système de commande',
-          role: 'Permet au manœuvrier de diriger et doser l’ouverture des vannes hydrauliques.',
-          detail:
-            "Depuis la cabine juchée au-dessus du tablier (reconstruite après-guerre dans un style inspiré de Jean Prouvé), les commandes régulent l'admission de l'eau sous pression vers la machinerie inférieure.",
-          tag: 'Reconstitution 3D',
-          focus: [-1.5, 6.2, 0],
-          cam: [12, 9.5, 12],
-        },
-        basculement: {
-          id: 'basculement',
-          name: 'Le mécanisme de basculement',
-          shortLabel: 'Basculement',
-          role: 'Incline très légèrement le tablier pour décoller le nez du pont et engager les galets.',
-          detail:
-            "Ce mouvement caractéristique soulève et fait basculer la partie arrière (la culasse) afin de dégager le tablier de la chaussée avant la rotation. L'amplitude est ici légèrement accentuée pour être bien visible à l'écran.",
-          tag: 'Simplification pédagogique',
-          focus: [14, -0.5, 0],
-          cam: [26, 3.0, 14],
-        },
-      };
-
       const MACHINERY_ORDER = ['pivot', 'appuis', 'galets', 'verins', 'circuits', 'commande', 'basculement'];
 
-      const LANDMARKS = {
-        bateau: {
-          id: 'bateau',
-          title: 'Le navire en attente',
-          role: 'Souhaite rejoindre ou quitter les bassins intérieurs du port de Dieppe.',
-          fact: 'Son mât dépasse la hauteur libre sous le tablier : l’ouverture du pont est indispensable.',
-        },
-        pont: {
-          id: 'pont',
-          title: 'Le pont Colbert',
-          role: 'Pont tournant métallique à une seule volée, mis en service en 1889.',
-          fact: "Long d'environ 70 mètres (portée 47 m sur le chenal), il est classé monument historique depuis 2020.",
-        },
-        voies: {
-          id: 'voies',
-          title: 'Les deux voies de circulation',
-          role: 'Relient au quotidien le centre-ville de Dieppe et le quartier historique du Pollet.',
-          fact: 'Avant toute rotation, la circulation routière et piétonne doit être interrompue et sécurisée.',
-        },
-        chenal: {
-          id: 'chenal',
-          title: 'Le chenal de navigation',
-          role: "Passage maritime entre l'avant-port et les bassins intérieurs.",
-          fact: 'Lorsque le tablier pivote à 90°, la grande volée se range le long du quai et libère le chenal.',
-        },
-      };
-
-      const SEQUENCE_STEPS = [
+      const ANIMATION_SEQUENCE = [
         {
-          id: 's1-1',
-          seq: 1,
-          seqTitle: 'Séquence 1 : Un pont pas comme les autres',
-          title: 'Au cœur du port de Dieppe',
-          caption:
-            'Entre le centre-ville de Dieppe et le quartier historique du Pollet, le pont Colbert franchit le chenal qui mène aux bassins intérieurs du port.',
-          note: 'Repérez les deux rives : le centre-ville à gauche, le quartier du Pollet et la cabine du pont à droite.',
-          tag: 'Documenté · Géographie portuaire',
           cam: 'aerial',
-          duration: 7,
+          duration: 5500,
           cutaway: false,
-          mech: { stop: false, barriers: false, lift: 0, tilt: 0, rot: 0, boat: 0, flow: false },
+          mech: { signal: 'green', barriers: false, lift: 0, tilt: 0, rot: 0, boat: 0, flow: false },
         },
         {
-          id: 's1-2',
-          seq: 1,
-          seqTitle: 'Séquence 1 : Un pont pas comme les autres',
-          title: 'Un géant métallique de 1889',
-          caption:
-            "Mis en service le 1er janvier 1889, le pont Colbert mesure environ 70 mètres de long. C'est un pont tournant hydraulique à basculement, classé monument historique depuis 2020.",
-          note: 'Sa structure en fer puddlé et laminé à croix de Saint-André est contemporaine de la Tour Eiffel.',
-          tag: 'Documenté · Repères historiques',
           cam: 'pollet',
-          duration: 8,
+          duration: 4500,
           cutaway: false,
-          mech: { stop: false, barriers: false, lift: 0, tilt: 0, rot: 0, boat: 0, flow: false },
+          mech: { signal: 'green', barriers: false, lift: 0, tilt: 0, rot: 0, boat: 0, flow: false },
         },
         {
-          id: 's2-1',
-          seq: 2,
-          seqTitle: 'Séquence 2 : Découvrir la machinerie',
-          title: 'Sous le tablier : une coupe technique',
-          caption:
-            "L'hydraulique utilise un liquide sous pression pour transmettre une force. Dans le pont Colbert, cette énergie permet de déplacer une structure métallique extrêmement lourde.",
-          note: 'Cliquez sur n’importe quel élément de la machinerie en 3D ou ci-dessous pour afficher son nom et son rôle.',
-          tag: 'Coupe pédagogique · Mécanisme hydraulique',
+          cam: 'centre',
+          duration: 5500,
+          cutaway: false,
+          mech: { signal: 'red', barriers: true, lift: 0, tilt: 0, rot: 0, boat: 0, flow: false },
+        },
+        {
           cam: 'machinerie',
-          duration: 12,
+          duration: 6000,
           cutaway: true,
           highlight: 'pivot',
-          mech: { stop: true, barriers: true, lift: 0.75, tilt: 0.5, rot: 0, boat: 0, flow: true },
+          mech: { signal: 'red', barriers: true, lift: 1, tilt: 0, rot: 0, boat: 0, flow: true },
         },
         {
-          id: 's2-2',
-          seq: 2,
-          seqTitle: 'Séquence 2 : Découvrir la machinerie',
-          title: 'Pivot, galets et vérins en action',
-          caption:
-            'Les vérins hydrauliques actionnent le soulèvement du pivot central, le basculement sur les galets circulaires, puis la rotation horizontale de tout le tablier.',
-          note: 'Sélectionnez chacun des 7 organes mécaniques pour en explorer le rôle.',
-          tag: 'Coupe pédagogique · Cinématique',
           cam: 'sous_pont',
-          duration: 12,
-          cutaway: true,
-          highlight: 'verins',
-          mech: { stop: true, barriers: true, lift: 1, tilt: 1, rot: 18, boat: 0, flow: true },
-        },
-        {
-          id: 's3-1',
-          seq: 3,
-          seqTitle: 'Séquence 3 : Les différentes phases de la manœuvre',
-          title: 'Étape 1 – Préparer la manœuvre',
-          caption:
-            'La circulation automobile et piétonne est interrompue, et les accès au pont sont sécurisés sur les deux rives.',
-          note: 'Simplification pédagogique des opérations mécaniques (sans reproduction de procédures réelles).',
-          tag: 'Simplification pédagogique · Étape 1/6',
-          cam: 'centre',
-          duration: 6,
-          cutaway: false,
-          mech: { stop: true, barriers: true, lift: 0, tilt: 0, rot: 0, boat: 0, flow: false },
-        },
-        {
-          id: 's3-2',
-          seq: 3,
-          seqTitle: 'Séquence 3 : Les différentes phases de la manœuvre',
-          title: 'Étape 2 – Libérer le pont',
-          caption:
-            'Le mécanisme hydraulique intervient pour libérer les appuis fixes et permettre le mouvement du tablier.',
-          note: 'La presse centrale soulève le pivot afin de décharger les appuis de rive.',
-          tag: 'Simplification pédagogique · Étape 2/6',
-          cam: 'machinerie',
-          duration: 6,
-          cutaway: true,
-          highlight: 'appuis',
-          mech: { stop: true, barriers: true, lift: 1, tilt: 0, rot: 0, boat: 0, flow: true },
-        },
-        {
-          id: 's3-3',
-          seq: 3,
-          seqTitle: 'Séquence 3 : Les différentes phases de la manœuvre',
-          title: 'Étape 3 – Le basculement',
-          caption:
-            'Le tablier quitte sa position de circulation et prend appui sur son système de roulement à galets et son pivot central.',
-          note: "L'inclinaison est légèrement accentuée à l'écran pour faciliter la compréhension.",
-          tag: 'Simplification pédagogique · Étape 3/6',
-          cam: 'sous_pont',
-          duration: 6,
+          duration: 5500,
           cutaway: true,
           highlight: 'basculement',
-          mech: { stop: true, barriers: true, lift: 1, tilt: 1, rot: 0, boat: 0, flow: true },
+          mech: { signal: 'red', barriers: true, lift: 1, tilt: 1, rot: 0, boat: 0, flow: true },
         },
         {
-          id: 's3-4',
-          seq: 3,
-          seqTitle: 'Séquence 3 : Les différentes phases de la manœuvre',
-          title: 'Étape 4 – La rotation',
-          caption:
-            'Les vérins hydrauliques actionnent le mécanisme de rotation : le pont tourne horizontalement de 90° autour de son pivot central.',
-          note: 'La caméra suit le tablier pendant toute sa rotation au-dessus du quai du Pollet.',
-          tag: 'Simplification pédagogique · Étape 4/6',
           cam: 'rotation_follow',
-          duration: 8,
+          duration: 7500,
           cutaway: false,
-          mech: { stop: true, barriers: true, lift: 1, tilt: 1, rot: 90, boat: 0.05, flow: true },
+          mech: { signal: 'red', barriers: true, lift: 1, tilt: 1, rot: 90, boat: 0.05, flow: true },
         },
         {
-          id: 's3-5',
-          seq: 3,
-          seqTitle: 'Séquence 3 : Les différentes phases de la manœuvre',
-          title: 'Étape 5 – Le passage des navires',
-          caption:
-            'Le chenal est entièrement dégagé. Les bateaux peuvent franchir le passage entre l’avant-port et les bassins.',
-          tag: 'Simplification pédagogique · Étape 5/6',
           cam: 'chenal',
-          duration: 8,
+          duration: 8500,
           cutaway: false,
-          mech: { stop: true, barriers: true, lift: 1, tilt: 1, rot: 90, boat: 1, flow: false },
+          mech: { signal: 'red', barriers: true, lift: 1, tilt: 1, rot: 90, boat: 1, flow: false },
         },
         {
-          id: 's3-6',
-          seq: 3,
-          seqTitle: 'Séquence 3 : Les différentes phases de la manœuvre',
-          title: 'Étape 6 – Le retour en position routière',
-          caption:
-            'Le pont revient dans l’alignement de la chaussée. Le mécanisme réalise les opérations inverses de basculement, de positionnement et de calage, puis la circulation reprend.',
-          tag: 'Simplification pédagogique · Étape 6/6',
           cam: 'aerial',
-          duration: 8,
+          duration: 5500,
           cutaway: false,
-          mech: { stop: false, barriers: false, lift: 0, tilt: 0, rot: 0, boat: 1, flow: false },
+          mech: { signal: 'red', barriers: true, lift: 1, tilt: 1, rot: 0, boat: 1, flow: true },
         },
         {
-          id: 's4-1',
-          seq: 4,
-          seqTitle: "Séquence 4 : Pourquoi utiliser l'eau sous pression ?",
-          title: "La force de l'eau sous pression",
-          caption:
-            "Comme un fluide enfermé ne se comprime presque pas, la pression exercée à un bout du circuit est transmise intégralement au piston, permettant de déplacer des charges colossales avec précision.",
-          note: 'Actionnez le piston miniature ci-dessous pour observer le soulèvement de la charge.',
-          tag: 'Principe physique · Démonstration interactive',
           cam: 'machinerie',
-          duration: 15,
+          duration: 4500,
           cutaway: true,
-          highlight: 'circuits',
-          mech: { stop: true, barriers: true, lift: 0.6, tilt: 0.4, rot: 0, boat: 0, flow: true },
+          highlight: 'appuis',
+          mech: { signal: 'red', barriers: true, lift: 0, tilt: 0, rot: 0, boat: 1, flow: false },
+        },
+        {
+          cam: 'aerial',
+          duration: 5500,
+          cutaway: false,
+          mech: { signal: 'green', barriers: false, lift: 0, tilt: 0, rot: 0, boat: 1, flow: false },
         },
       ];
-
-      const EXPLORATION_VIEWPOINTS = [
-        {
-          id: 'v1',
-          index: 1,
-          title: 'Vue aérienne du pont et du port',
-          preset: 'aerial',
-          desc: 'Panorama général sur le chenal de Dieppe, les quais, les bassins et le tablier asymétrique de 70 mètres.',
-          detail: 'On distingue nettement la grande volée au-dessus de l’eau et la culasse plus courte côté Pollet.',
-          cutaway: false,
-        },
-        {
-          id: 'v2',
-          index: 2,
-          title: 'Vue depuis le chenal',
-          preset: 'chenal',
-          desc: 'Le point de vue des marins qui approchent du passage depuis l’avant-port.',
-          detail: 'Le tablier doit s’effacer à 90° le long du quai pour libérer le chenal navigable.',
-          cutaway: false,
-        },
-        {
-          id: 'v3',
-          index: 3,
-          title: 'Vue depuis le Pollet',
-          preset: 'pollet',
-          desc: 'Côté rive est : le quartier historique des pêcheurs où s’ancre le massif du pivot central.',
-          detail: 'La culasse et le massif circulaire supportent l’essentiel du mécanisme de rotation.',
-          cutaway: false,
-        },
-        {
-          id: 'v4',
-          index: 4,
-          title: 'Vue depuis le centre-ville',
-          preset: 'centre',
-          desc: 'Côté rive ouest : l’axe routier reliant les quais commerciaux de Dieppe au pont tournant.',
-          detail: 'Les feux, barrières et calages d’extrémité sécurisent l’accès avant chaque manœuvre.',
-          cutaway: false,
-        },
-        {
-          id: 'v5',
-          index: 5,
-          title: 'Vue rapprochée de la cabine',
-          preset: 'cabine',
-          desc: 'La cabine de manœuvre surélevée, reconstruite après-guerre (1946) dans un esprit inspiré des ateliers Prouvé.',
-          detail: 'Sa position en hauteur offre au manœuvrier une visibilité panoramique sur le chenal et la chaussée.',
-          cutaway: false,
-        },
-        {
-          id: 'v6',
-          index: 6,
-          title: 'Vue en coupe de la machinerie',
-          preset: 'machinerie',
-          desc: 'Coupe pédagogique révélant les presses hydrauliques, le pivot central, les galets et les conduites d’eau.',
-          detail: 'Cliquez sur n’importe quel composant mécanique pour découvrir son rôle précis.',
-          cutaway: true,
-        },
-        {
-          id: 'v7',
-          index: 7,
-          title: 'Vue sous le pont',
-          preset: 'sous_pont',
-          desc: 'Sous le tablier métallique riveté : entretoises, chemin de roulement circulaire et chambre des vérins.',
-          detail: 'Une architecture de fer puddlé assemblée par rivetage à chaud, contemporaine de la Tour Eiffel (1889).',
-          cutaway: true,
-        },
-      ];
-
-      const ROLES_DATA = [
-        {
-          title: 'Le manœuvrier',
-          loc: 'En cabine de commande',
-          desc: 'Il supervise l’ensemble de la manœuvre depuis la cabine surélevée. Il observe l’approche des navires, suit les phases de libération, de basculement puis de rotation du tablier, et veille au retour exact dans l’axe de la chaussée.',
-        },
-        {
-          title: 'Le machiniste',
-          loc: 'Sur les quais et la machinerie',
-          desc: 'Chargé notamment de la gestion de la circulation et de la signalisation aux abords du pont, il s’assure également du bon comportement mécanique et hydraulique des organes lors des manœuvres.',
-        },
-      ];
-
-      const CURIOSITES_DATA = [
-        {
-          title: 'Mis en service en 1889',
-          fact: 'Inauguré le 1er janvier 1889, le pont Colbert est contemporain de la Tour Eiffel. Il a été conçu par la société Fives-Lille dans le cadre des grands travaux portuaires du plan Freycinet.',
-        },
-        {
-          title: 'Environ 70 mètres de fer puddlé et laminé',
-          fact: 'Sa longueur totale atteint environ 70,5 mètres (pour une portée de 47 m au-dessus du chenal). Assemblé par rivetage à chaud, l’ouvrage pèse plus de 800 tonnes.',
-        },
-        {
-          title: "Le dernier grand pont tournant hydraulique d'origine en Europe",
-          fact: "Sa machinerie fonctionne historiquement à l'eau douce sous pression. Ce principe du XIXe siècle, entretenu et restauré avec soin, reste exceptionnel par sa longévité.",
-        },
-        {
-          title: 'Classé monument historique en 2020',
-          fact: 'Reconnu pour sa valeur architecturale, technique et maritime, le pont Colbert a été classé au titre des monuments historiques en 2020.',
-        },
-        {
-          title: "Anecdote historique : protéger l'eau du gel en hiver",
-          fact: "Puisque les conduites historiques fonctionnent à l'eau douce sous pression, le gel hivernal représentait un défi majeur pour les anciens pontiers. Selon les archives patrimoniales du pont, on entourait autrefois certaines canalisations de paille ou de fumier lors des grands froids pour éviter que l'eau ne gèle dans les tuyaux, tout en usinant sur place les pièces d'usure de la machinerie.",
-        },
-      ];
-
-      /* =========================================================================
-         2. SYNTHÉTISEUR AUDIO PROCÉDURAL (WEB AUDIO API SANS FICHIER EXTERNE)
-         ========================================================================= */
-      class PortAudio {
-        constructor() {
-          this.ctx = null;
-          this.master = null;
-          this.hydroGain = null;
-          this.rotGain = null;
-          this.boatGain = null;
-          this.boatOsc = null;
-          this.enabled = false;
-          this.initialized = false;
-        }
-        init() {
-          if (this.initialized) return;
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          this.ctx = new AC();
-          this.master = this.ctx.createGain();
-          this.master.gain.value = 0;
-          this.master.connect(this.ctx.destination);
-
-          const len = this.ctx.sampleRate * 3;
-          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-          const ch = buf.getChannelData(0);
-          let last = 0;
-          for (let i = 0; i < len; i++) {
-            const w = Math.random() * 2 - 1;
-            ch[i] = (last + 0.04 * w) / 1.04;
-            last = ch[i];
-            ch[i] *= 2.6;
-          }
-
-          // Ambiance eau du chenal
-          const srcWater = this.ctx.createBufferSource();
-          srcWater.buffer = buf;
-          srcWater.loop = true;
-          const filtW = this.ctx.createBiquadFilter();
-          filtW.type = 'lowpass';
-          filtW.frequency.value = 400;
-          const ambG = this.ctx.createGain();
-          ambG.gain.value = 0.24;
-          srcWater.connect(filtW);
-          filtW.connect(ambG);
-          ambG.connect(this.master);
-          srcWater.start();
-
-          // Sifflement eau sous pression
-          const srcHydro = this.ctx.createBufferSource();
-          srcHydro.buffer = buf;
-          srcHydro.loop = true;
-          const filtH = this.ctx.createBiquadFilter();
-          filtH.type = 'bandpass';
-          filtH.frequency.value = 1350;
-          filtH.Q.value = 2.4;
-          this.hydroGain = this.ctx.createGain();
-          this.hydroGain.gain.value = 0;
-          srcHydro.connect(filtH);
-          filtH.connect(this.hydroGain);
-          this.hydroGain.connect(this.master);
-          srcHydro.start();
-
-          // Grondement mécanique de rotation
-          const rotOsc = this.ctx.createOscillator();
-          rotOsc.type = 'triangle';
-          rotOsc.frequency.value = 56;
-          const rotF = this.ctx.createBiquadFilter();
-          rotF.type = 'lowpass';
-          rotF.frequency.value = 175;
-          this.rotGain = this.ctx.createGain();
-          this.rotGain.gain.value = 0;
-          rotOsc.connect(rotF);
-          rotF.connect(this.rotGain);
-          this.rotGain.connect(this.master);
-          rotOsc.start();
-
-          // Moteur diesel du navire
-          this.boatOsc = this.ctx.createOscillator();
-          this.boatOsc.type = 'sawtooth';
-          this.boatOsc.frequency.value = 44;
-          const bF = this.ctx.createBiquadFilter();
-          bF.type = 'lowpass';
-          bF.frequency.value = 145;
-          this.boatGain = this.ctx.createGain();
-          this.boatGain.gain.value = 0;
-          this.boatOsc.connect(bF);
-          bF.connect(this.boatGain);
-          this.boatGain.connect(this.master);
-          this.boatOsc.start();
-
-          window.setInterval(() => {
-            if (this.enabled && Math.random() < 0.32) this.playGull();
-          }, 7000);
-
-          this.initialized = true;
-        }
-        toggle() {
-          if (!this.initialized) this.init();
-          this.enabled = !this.enabled;
-          if (this.ctx && this.master) {
-            if (this.enabled && this.ctx.state === 'suspended') this.ctx.resume();
-            const now = this.ctx.currentTime;
-            this.master.gain.cancelScheduledValues(now);
-            this.master.gain.linearRampToValueAtTime(this.enabled ? 0.52 : 0, now + 0.15);
-          }
-          return this.enabled;
-        }
-        isEnabled() {
-          return this.enabled;
-        }
-        ensureActive() {
-          if (!this.initialized) {
-            this.init();
-            this.enabled = true;
-            if (this.ctx && this.master) this.master.gain.setValueAtTime(0.52, this.ctx.currentTime);
-          } else if (this.enabled && this.ctx?.state === 'suspended') {
-            this.ctx.resume();
-          }
-        }
-        playGull() {
-          if (!this.ctx || !this.master || !this.enabled) return;
-          const now = this.ctx.currentTime;
-          const o = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          const f = 1480 + Math.random() * 320;
-          o.frequency.setValueAtTime(f, now);
-          o.frequency.exponentialRampToValueAtTime(f * 1.24, now + 0.12);
-          o.frequency.exponentialRampToValueAtTime(f * 0.8, now + 0.36);
-          g.gain.setValueAtTime(0, now);
-          g.gain.linearRampToValueAtTime(0.03, now + 0.06);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-          o.connect(g);
-          g.connect(this.master);
-          o.start(now);
-          o.stop(now + 0.45);
-        }
-        playChime(type = 'confirm') {
-          if (!this.ctx || !this.master || !this.enabled) return;
-          const now = this.ctx.currentTime;
-          const o = this.ctx.createOscillator();
-          const g = this.ctx.createGain();
-          o.type = type === 'error' ? 'sawtooth' : 'sine';
-          if (type === 'warning') {
-            o.frequency.setValueAtTime(660, now);
-            o.frequency.setValueAtTime(520, now + 0.16);
-          } else if (type === 'error') {
-            o.frequency.setValueAtTime(210, now);
-            o.frequency.linearRampToValueAtTime(165, now + 0.24);
-          } else {
-            o.frequency.setValueAtTime(587.3, now);
-            o.frequency.setValueAtTime(880, now + 0.09);
-          }
-          g.gain.setValueAtTime(0, now);
-          g.gain.linearRampToValueAtTime(0.11, now + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          o.connect(g);
-          g.connect(this.master);
-          o.start(now);
-          o.stop(now + 0.38);
-        }
-        playHorn() {
-          if (!this.ctx || !this.master || !this.enabled) return;
-          const now = this.ctx.currentTime;
-          const o1 = this.ctx.createOscillator();
-          const o2 = this.ctx.createOscillator();
-          const f = this.ctx.createBiquadFilter();
-          const g = this.ctx.createGain();
-          o1.type = 'sawtooth';
-          o2.type = 'sawtooth';
-          o1.frequency.value = 146.8;
-          o2.frequency.value = 185.0;
-          f.type = 'lowpass';
-          f.frequency.value = 400;
-          g.gain.setValueAtTime(0, now);
-          g.gain.linearRampToValueAtTime(0.08, now + 0.12);
-          g.gain.setValueAtTime(0.08, now + 0.65);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
-          o1.connect(f);
-          o2.connect(f);
-          f.connect(g);
-          g.connect(this.master);
-          o1.start(now);
-          o2.start(now);
-          o1.stop(now + 1.2);
-          o2.stop(now + 1.2);
-        }
-        update(flow, moving, boat) {
-          if (!this.ctx || !this.enabled) return;
-          const now = this.ctx.currentTime;
-          this.hydroGain?.gain.setTargetAtTime(flow * 0.14, now, 0.08);
-          this.rotGain?.gain.setTargetAtTime(moving * 0.16, now, 0.08);
-          if (this.boatGain && this.boatOsc) {
-            this.boatGain.gain.setTargetAtTime(boat * 0.12, now, 0.12);
-            this.boatOsc.frequency.setTargetAtTime(42 + boat * 16, now, 0.1);
-          }
-        }
-      }
 
       /* =========================================================================
          3. TEXTURES PROCÉDURALES PBR
@@ -1446,8 +254,8 @@
         centre: { pos: new THREE.Vector3(-64, 15, 32), target: new THREE.Vector3(-16, 5, 0) },
         chenal: { pos: new THREE.Vector3(-6, 13, -78), target: new THREE.Vector3(0, 5, 0) },
         cabine: { pos: new THREE.Vector3(12, 14.5, 18), target: new THREE.Vector3(23.5, 9.2, 0) },
-        machinerie: { pos: new THREE.Vector3(41, 7.2, 21), target: new THREE.Vector3(28, 2.2, 0) },
-        sous_pont: { pos: new THREE.Vector3(36, 2.4, 16), target: new THREE.Vector3(25, 2.0, 0) },
+        machinerie: { pos: new THREE.Vector3(41, 9.2, 19.5), target: new THREE.Vector3(28, 2.0, 0) },
+        sous_pont: { pos: new THREE.Vector3(13, 3.0, 15.5), target: new THREE.Vector3(28, 2.2, 0) },
         rotation_follow: { pos: new THREE.Vector3(-18, 28, 48), target: new THREE.Vector3(16, 5, 8) },
       };
 
@@ -1496,10 +304,12 @@
           this.controls.maxPolarAngle = Math.PI * 0.485;
           this.controls.target.copy(CAMERA_POSES.home.target);
           this.controls.update();
+          this.lastUserInteraction = -Infinity;
           this.controls.addEventListener('start', () => {
             this.camActive = false;
             this.followRot = false;
             this.homeDrift = false;
+            this.lastUserInteraction = performance.now();
           });
 
           const pmrem = new THREE.PMREMGenerator(this.renderer);
@@ -1567,11 +377,11 @@
           this.curCutaway = 0;
           this.curBarrier = 0;
           this.prevBoatZ = -72;
-          this.homeDrift = true;
+          this.homeDrift = false;
           this.followRot = false;
           this.camActive = false;
-          this.camTargetPos = CAMERA_POSES.home.pos.clone();
-          this.camTargetLook = CAMERA_POSES.home.target.clone();
+          this.camTargetPos = CAMERA_POSES.aerial.pos.clone();
+          this.camTargetLook = CAMERA_POSES.aerial.target.clone();
 
           this.raycaster = new THREE.Raycaster();
           this.rayMode = 'none';
@@ -1655,28 +465,39 @@
           const townM = new THREE.MeshStandardMaterial({ map: this.tex.facadeTown, roughness: 0.78 });
           const polM = new THREE.MeshStandardMaterial({ map: this.tex.facadePollet, roughness: 0.82 });
 
-          // Rive Ouest (Centre-ville) & Rive Est (Le Pollet)
-          const addQuay = (x, w) => {
-            const q = new THREE.Mesh(new THREE.BoxGeometry(w, QUAY_Y + 2.5, 320), gran);
-            q.position.set(x, (QUAY_Y - 2.5) / 2, 0);
+          // Rive Ouest (Centre-ville) & Rive Est (Le Pollet avec fosse ouverte de machinerie)
+          const addQuayBlock = (cx, cz, w, d, h = QUAY_Y + 2.5, topY = QUAY_Y, withCob = true) => {
+            const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), gran);
+            q.position.set(cx, topY - h / 2, cz);
             q.receiveShadow = true;
             q.castShadow = true;
             this.scene.add(q);
-            const c = new THREE.Mesh(new THREE.PlaneGeometry(w, 320), cob);
-            c.rotation.x = -Math.PI / 2;
-            c.position.set(x, QUAY_Y + 0.02, 0);
-            c.receiveShadow = true;
-            this.scene.add(c);
+            if (withCob) {
+              const c = new THREE.Mesh(new THREE.PlaneGeometry(w, d), cob);
+              c.rotation.x = -Math.PI / 2;
+              c.position.set(cx, topY + 0.02, cz);
+              c.receiveShadow = true;
+              this.scene.add(c);
+            }
           };
-          addQuay(-76, 108);
-          addQuay(81, 118);
+          // Rive Ouest + console d'appui sous le nez du pont
+          addQuayBlock(-76, 0, 108, 320);
+          addQuayBlock(-22.1, 0, 2.2, 10, 4.6, QUAY_Y - 1.1, false);
 
-          // Fosse du pivot sur quai du Pollet
+          // Rive Est découpée autour de la fosse hydraulique (X: 22..48, Z: -8.5..+8.5)
+          addQuayBlock(81, -84.25, 118, 151.5);
+          addQuayBlock(81, 84.25, 118, 151.5);
+          addQuayBlock(94, 0, 92, 17);
+          addQuayBlock(35, 0, 26, 17, 3.4, QUAY_Y - 2.3, false);
+
+          // Couronne du chemin de roulement et éclairage d'inspection dans la fosse
           const col = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 8.6, 0.45, 36, 1, true), gran);
-          col.position.set(PIVOT_X, QUAY_Y + 0.1, 0);
-          const pitF = new THREE.Mesh(new THREE.CylinderGeometry(8.0, 8.0, 0.25, 36), ironD);
-          pitF.position.set(PIVOT_X, QUAY_Y - 0.05, 0);
-          this.scene.add(col, pitF);
+          col.position.set(PIVOT_X, QUAY_Y - 2.1, 0);
+          const pitF = new THREE.Mesh(new THREE.CylinderGeometry(8.0, 8.0, 0.2, 36), ironD);
+          pitF.position.set(PIVOT_X, QUAY_Y - 2.25, 0);
+          const pitLight = new THREE.PointLight('#38bdf8', 18, 34, 1.4);
+          pitLight.position.set(PIVOT_X + 7, QUAY_Y - 0.5, 0);
+          this.scene.add(col, pitF, pitLight);
 
           // Routes d'accès
           const rW = new THREE.Mesh(new THREE.PlaneGeometry(90, 7.2), road);
@@ -1766,24 +587,24 @@
           this.deckGroup = new THREE.Group();
           this.swingGroup.add(this.deckGroup);
 
-          const roadM = new THREE.Mesh(new THREE.BoxGeometry(70.5, 0.42, 5.6), this.deckRoadMat);
-          roadM.position.set(-12.25, 0.21, 0);
+          const roadM = new THREE.Mesh(new THREE.BoxGeometry(70.5, 0.34, 5.6), this.deckRoadMat);
+          roadM.position.set(-12.25, -0.11, 0);
           roadM.castShadow = true;
           roadM.receiveShadow = true;
           this.deckGroup.add(roadM);
 
-          const walkGeo = new THREE.BoxGeometry(70.5, 0.34, 1.5);
+          const walkGeo = new THREE.BoxGeometry(70.5, 0.28, 1.5);
           for (const z of [-3.55, 3.55]) {
             const wm = new THREE.Mesh(walkGeo, this.deckWalkMat);
-            wm.position.set(-12.25, 0.17, z);
+            wm.position.set(-12.25, -0.02, z);
             wm.receiveShadow = true;
             this.deckGroup.add(wm);
           }
 
           // Longitudinals sous tablier
           for (const z of [-2.8, 0, 2.8]) {
-            const st = new THREE.Mesh(new THREE.BoxGeometry(70.4, 0.52, 0.34), darkMat);
-            st.position.set(-12.25, -0.25, z);
+            const st = new THREE.Mesh(new THREE.BoxGeometry(70.4, 0.44, 0.34), darkMat);
+            st.position.set(-12.25, -0.46, z);
             this.swingGroup.add(st);
           }
 
@@ -1921,11 +742,13 @@
           const wMat = mkMat('appuis', '#d97706', 0.4, 0.5);
           this.wedges = [];
           for (const zs of [-3.2, 3.2]) {
-            for (const xp of [-47.2, 22.2]) {
-              const ped = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.85, 2.2), apMat);
-              ped.position.set(xp, -0.65, zs);
-              const wed = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.45, 1.8), wMat);
-              wed.position.set(xp, -0.15, zs);
+            for (const xp of [-46.8, 22.2]) {
+              const isEast = xp > 0;
+              const pedH = isEast ? 1.85 : 0.72;
+              const ped = new THREE.Mesh(new THREE.BoxGeometry(1.6, pedH, 2.2), apMat);
+              ped.position.set(xp, isEast ? -1.35 : -0.74, zs);
+              const wed = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.4, 1.8), wMat);
+              wed.position.set(xp, -0.34, zs);
               this.pitGroup.add(ped, wed);
               this.wedges.push({ mesh: wed, sign: zs < 0 ? -1 : 1 });
             }
@@ -2122,7 +945,7 @@
             pg.add(lL, lR, tr, hd);
             const dir = i % 2 === 0 ? 1 : -1;
             const x = -32 + i * 24;
-            pg.position.set(x, QUAY_Y + 0.34, i < 2 ? -3.55 : 3.55);
+            pg.position.set(x, QUAY_Y + 0.12, i < 2 ? -3.55 : 3.55);
             pg.rotation.y = dir === 1 ? 0 : Math.PI;
             this.scene.add(pg);
             this.peds.push({ g: pg, dir, x, spd: 1.75, lL, lR });
@@ -2205,20 +1028,13 @@
         }
 
         flyTo(preset) {
+          if (performance.now() - this.lastUserInteraction < 8000) return;
+          this.homeDrift = false;
           this.followRot = preset === 'rotation_follow';
           const p = CAMERA_POSES[preset];
           if (!p) return;
           this.camTargetPos.copy(p.pos);
           this.camTargetLook.copy(p.target);
-          this.camActive = true;
-        }
-
-        focusMachinery(id) {
-          const info = MACHINERY_PARTS[id];
-          if (!info) return;
-          this.followRot = false;
-          this.camTargetLook.set(PIVOT_X + info.focus[0], QUAY_Y + info.focus[1], info.focus[2]);
-          this.camTargetPos.set(PIVOT_X + info.cam[0], QUAY_Y + info.cam[1], info.cam[2]);
           this.camActive = true;
         }
 
@@ -2265,6 +1081,10 @@
 
         afterDraw(cb) {
           const gl = this.renderer.getContext();
+          if (!gl.fenceSync) {
+            window.setTimeout(cb, 32);
+            return;
+          }
           const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
           gl.flush();
           const poll = () => {
@@ -2339,20 +1159,26 @@
             a.rotation.x = (i % 2 === 0 ? 1 : -1) * (Math.PI / 2 - this.curBarrier);
           });
 
-          // Trafic routier et piéton
+          // Trafic routier et piéton (évacuation rapide si feu rouge pour ne jamais flotter sur le chenal)
           const canCross =
             this.curRot < 0.8 && this.curLift < 0.08 && this.curTilt < 0.08 && this.targetState.signal === 'green' && !this.targetState.barriers;
+          const deckActive = this.curRot > 0.4 || this.curLift > 0.05 || this.curTilt > 0.05;
           for (const v of this.vehicles) {
             let blk = false;
+            const onDeck = v.x > -26.5 && v.x < 50.5;
             if (!canCross) {
-              if (v.dir === 1 && v.x > -34 && v.x < -27) blk = true;
-              if (v.dir === -1 && v.x < 59 && v.x > 52) blk = true;
+              if (v.dir === 1 && v.x > -36 && v.x <= -26.5) blk = true;
+              if (v.dir === -1 && v.x < 61 && v.x >= 50.5) blk = true;
             }
             for (const o of this.vehicles) {
               if (o !== v && o.dir === v.dir && (o.x - v.x) * v.dir > 0 && (o.x - v.x) * v.dir < 8.5) blk = true;
             }
-            v.spd = THREE.MathUtils.damp(v.spd, blk ? 0 : v.max, 5.0, dt);
+            const targetSpd = blk ? 0 : !canCross && onDeck ? v.max * 2.3 : v.max;
+            v.spd = THREE.MathUtils.damp(v.spd, targetSpd, 5.0, dt);
             v.x += v.dir * v.spd * dt;
+            if (deckActive && v.x > -26 && v.x < 50) {
+              v.x = v.dir === 1 ? 52 : -29;
+            }
             if (v.dir === 1 && v.x > 90) v.x = -75;
             if (v.dir === -1 && v.x < -75) v.x = 90;
             v.g.position.x = v.x;
@@ -2360,12 +1186,16 @@
           for (let i = 0; i < this.peds.length; i++) {
             const p = this.peds[i];
             let pb = false;
+            const onDeck = p.x > -25.5 && p.x < 49.5;
             if (!canCross) {
-              if (p.dir === 1 && p.x > -30 && p.x < -26) pb = true;
-              if (p.dir === -1 && p.x < 55 && p.x > 51) pb = true;
+              if (p.dir === 1 && p.x > -31 && p.x <= -25.5) pb = true;
+              if (p.dir === -1 && p.x < 56 && p.x >= 49.5) pb = true;
             }
-            const sp = pb ? 0 : p.spd;
+            const sp = pb ? 0 : !canCross && onDeck ? p.spd * 4.5 : p.spd;
             p.x += p.dir * sp * dt;
+            if (deckActive && p.x > -25 && p.x < 49) {
+              p.x = p.dir === 1 ? 52 : -28;
+            }
             if (p.dir === 1 && p.x > 66) p.x = -46;
             if (p.dir === -1 && p.x < -46) p.x = 66;
             p.g.position.x = p.x;
@@ -2375,6 +1205,10 @@
           }
 
           // Bateau & sillage
+          if (this.targetState.boat <= 0.01 && this.vessel.position.z > 55) {
+            this.vessel.position.z = -78;
+            this.prevBoatZ = -78;
+          }
           const tz = THREE.MathUtils.lerp(-72, 86, THREE.MathUtils.clamp(this.targetState.boat, 0, 1));
           const bz = THREE.MathUtils.damp(this.vessel.position.z, tz, 1.4, dt);
           const bSpd = Math.min(1, Math.abs(bz - this.prevBoatZ) / Math.max(dt, 0.001) / 10);
@@ -2390,8 +1224,10 @@
           this.waterUni.uBoatZ.value = bz;
           this.waterUni.uBoatSpd.value = bSpd;
 
-          const rotVel = Math.abs(this.curRot - prevRot) / Math.max(dt, 0.001);
-          this.audio.update(this.targetState.flow ? 1 : 0, THREE.MathUtils.clamp(rotVel / 14, 0, 1), bSpd);
+          if (this.audio) {
+            const rotVel = Math.abs(this.curRot - prevRot) / Math.max(dt, 0.001);
+            this.audio.update(this.targetState.flow ? 1 : 0, THREE.MathUtils.clamp(rotVel / 14, 0, 1), bSpd);
+          }
 
           // Caméra lissée
           if (this.followRot) {
@@ -2420,119 +1256,24 @@
       }
 
       /* =========================================================================
-         5. ÉTAT DE L'INTERFACE ET ORCHESTRATION DOM
+         5. BOUCLE D'ANIMATION 3D AUTONOME (SANS TEXTE)
          ========================================================================= */
-      const audio = new PortAudio();
-      const hudRoot = document.getElementById('hud-root');
-      const btnAudio = document.getElementById('btn-audio');
-      const audioLabel = document.getElementById('audio-label');
-
-      const state = {
-        mode: 'home', // 'home' | 'learn' | 'game' | 'explore' | 'final'
-        dockCollapsed: false,
-        learnIdx: 0,
-        learnPlaying: true,
-        selectedMach: 'pivot',
-        demoPressure: 0,
-        learnTimer: null,
-        exploreVp: 0,
-        exploreOpen: false,
-        difficulty: 'decouverte',
-        mission: 1,
-        foundLandmarks: [],
-        selectedLandmark: null,
-        angleDeg: 0,
-        m2: { signal: false, vehicles: false, pedestrians: false, barriers: false },
-        m3: { pressure: false, lift: false, tilt: false },
-        m4TargetRot: 0,
-        m5Passed: false,
-        m6: { realign: false, untilt: false, verify: false },
-        feedback: { type: 'info', text: '' },
-        holdTimer: null,
-        m5Timer: null,
-        finalTimers: [],
-      };
-
       const engine = new PontColbertEngine(
         document.getElementById('canvas-mount'),
-        audio,
-        (id) => {
-          state.selectedMach = id;
-          engine.setState({ selectedMach: id });
-          engine.focusMachinery(id);
-          audio.playChime('confirm');
-          renderHud();
-        },
-        (id) => {
-          state.selectedLandmark = id;
-          if (!state.foundLandmarks.includes(id)) state.foundLandmarks.push(id);
-          audio.playChime('confirm');
-          renderHud();
-        },
-        (deg) => {
-          state.angleDeg = deg;
-          const el = document.getElementById('live-angle');
-          if (el) el.textContent = `${Math.round(deg)}°`;
-        }
+        null,
+        () => {},
+        () => {},
+        () => {}
       );
+      engine.setRaycastMode('none');
 
-      function updateNavActive() {
-        document.querySelectorAll('.nav-link[data-nav]').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.nav === state.mode);
-        });
-      }
-
-      function clearTimers() {
-        clearTimeout(state.learnTimer);
-        clearTimeout(state.m5Timer);
-        clearInterval(state.holdTimer);
-        state.finalTimers.forEach((t) => clearTimeout(t));
-        state.finalTimers = [];
-      }
-
-      function setMode(nextMode) {
-        clearTimers();
-        state.mode = nextMode;
-        state.dockCollapsed = false;
-        hudRoot.className = `hud-layer ${nextMode === 'home' ? 'home-mode' : nextMode === 'final' ? 'final-mode' : ''}`;
-        updateNavActive();
-
-        if (nextMode === 'home') {
-          engine.homeDrift = true;
-          engine.setRaycastMode('none');
-          engine.flyTo('home');
-          engine.setState({ signal: 'green', barriers: false, lift: 0, tilt: 0, rot: 0, boat: 0, flow: false, cutaway: 0, selectedMach: null });
-        } else if (nextMode === 'learn') {
-          engine.homeDrift = false;
-          applyLearnStep(state.learnIdx);
-        } else if (nextMode === 'explore') {
-          engine.homeDrift = false;
-          applyExploreVp(state.exploreVp);
-        } else if (nextMode === 'game') {
-          engine.homeDrift = false;
-          applyMission(state.mission);
-        } else if (nextMode === 'final') {
-          engine.homeDrift = false;
-          engine.setRaycastMode('none');
-          engine.flyTo('aerial');
-          engine.setState({ signal: 'red', barriers: true, lift: 1, tilt: 1, rot: 90, boat: 1, flow: true, cutaway: 0, selectedMach: null });
-          state.finalTimers.push(
-            setTimeout(() => engine.setState({ rot: 0, tilt: 0, lift: 0 }), 1800),
-            setTimeout(() => engine.setState({ flow: false, barriers: false, signal: 'green' }), 4500)
-          );
-        }
-        renderHud();
-      }
-
-      function applyLearnStep(idx) {
-        clearTimeout(state.learnTimer);
-        state.learnIdx = idx;
-        const step = SEQUENCE_STEPS[idx];
+      let stepIdx = 0;
+      function runSequenceStep(idx) {
+        stepIdx = idx % ANIMATION_SEQUENCE.length;
+        const step = ANIMATION_SEQUENCE[stepIdx];
         engine.flyTo(step.cam);
-        engine.setRaycastMode(step.seq === 2 ? 'machinery' : 'none');
-        if (step.highlight) state.selectedMach = step.highlight;
         engine.setState({
-          signal: step.mech.stop ? 'red' : 'green',
+          signal: step.mech.signal,
           barriers: step.mech.barriers,
           lift: step.mech.lift,
           tilt: step.mech.tilt,
@@ -2540,952 +1281,14 @@
           boat: step.mech.boat,
           flow: step.mech.flow,
           cutaway: step.cutaway ? 1 : 0,
-          selectedMach: step.seq === 2 ? state.selectedMach : null,
+          selectedMach: step.highlight || null,
         });
-        if (state.learnPlaying && step.seq !== 4) {
-          state.learnTimer = setTimeout(() => {
-            if (state.mode === 'learn' && state.learnPlaying) {
-              if (state.learnIdx < SEQUENCE_STEPS.length - 1) {
-                applyLearnStep(state.learnIdx + 1);
-                renderHud();
-              } else {
-                state.learnPlaying = false;
-                renderHud();
-              }
-            }
-          }, step.duration * 1000);
-        }
+        window.setTimeout(() => runSequenceStep(stepIdx + 1), step.duration);
       }
 
-      function applyExploreVp(idx) {
-        state.exploreVp = idx;
-        const vp = EXPLORATION_VIEWPOINTS[idx];
-        engine.flyTo(vp.preset);
-        engine.setRaycastMode(vp.cutaway ? 'machinery' : 'none');
-        engine.setState({
-          signal: state.exploreOpen ? 'red' : 'green',
-          barriers: state.exploreOpen,
-          lift: state.exploreOpen ? 1 : 0,
-          tilt: state.exploreOpen ? 1 : 0,
-          rot: state.exploreOpen ? 90 : 0,
-          flow: false,
-          cutaway: vp.cutaway ? 1 : 0,
-          selectedMach: vp.cutaway ? state.selectedMach : null,
-        });
-      }
-
-      function startNewGame() {
-        state.mission = 1;
-        state.foundLandmarks = [];
-        state.selectedLandmark = null;
-        state.m2 = { signal: false, vehicles: false, pedestrians: false, barriers: false };
-        state.m3 = { pressure: false, lift: false, tilt: false };
-        state.m4TargetRot = 0;
-        state.m5Passed = false;
-        state.m6 = { realign: false, untilt: false, verify: false };
-        setMode('game');
-      }
-
-      function applyMission(m) {
-        clearTimeout(state.m5Timer);
-        clearInterval(state.holdTimer);
-        state.mission = m;
-        if (m === 1) {
-          engine.setRaycastMode('landmarks');
-          engine.flyTo('aerial');
-          engine.setState({ signal: 'green', barriers: false, lift: 0, tilt: 0, rot: 0, boat: 0, flow: false, cutaway: 0, selectedMach: null });
-          state.feedback = {
-            type: 'info',
-            text: 'Un bateau doit rejoindre le bassin du port. Cliquez sur les 4 éléments (bateau, pont, voies de circulation, chenal) en 3D ou ci-dessous.',
-          };
-        } else if (m === 2) {
-          engine.setRaycastMode('none');
-          engine.flyTo('centre');
-          engine.setState({
-            signal: state.m2.signal ? 'red' : 'green',
-            barriers: state.m2.barriers,
-            lift: 0,
-            tilt: 0,
-            rot: 0,
-            boat: 0,
-            flow: false,
-            cutaway: 0,
-            selectedMach: null,
-          });
-          state.feedback = {
-            type: 'info',
-            text: 'Fermez les accès au pont dans le bon ordre de sécurité avant de toucher à la machinerie.',
-          };
-        } else if (m === 3) {
-          engine.setRaycastMode('machinery');
-          engine.flyTo('machinerie');
-          engine.setState({
-            signal: 'red',
-            barriers: true,
-            lift: state.m3.lift ? 1 : 0,
-            tilt: state.m3.tilt ? 1 : 0,
-            rot: 0,
-            boat: 0,
-            cutaway: 1,
-            flow: state.m3.pressure,
-          });
-          state.feedback = {
-            type: 'info',
-            text:
-              state.difficulty === 'simulation'
-                ? 'Mode Simulation : mettez l’eau sous pression, soulevez le pivot puis basculez sur les galets.'
-                : 'Mode Découverte : actionnez la commande hydraulique pour libérer les appuis et basculer le pont.',
-          };
-        } else if (m === 4) {
-          engine.setRaycastMode('none');
-          engine.flyTo('aerial');
-          engine.setState({
-            signal: 'red',
-            barriers: true,
-            lift: 1,
-            tilt: 1,
-            rot: state.m4TargetRot,
-            boat: 0,
-            cutaway: 0,
-            flow: true,
-            selectedMach: null,
-          });
-          state.feedback = {
-            type: 'info',
-            text: 'Maintenez la commande virtuelle pour faire pivoter horizontalement le pont jusqu’à 90°.',
-          };
-        } else if (m === 5) {
-          engine.setRaycastMode('none');
-          engine.flyTo('chenal');
-          state.m5Passed = false;
-          audio.playHorn();
-          engine.setState({ signal: 'red', barriers: true, lift: 1, tilt: 1, rot: 90, flow: false, boat: 1, cutaway: 0, selectedMach: null });
-          state.feedback = { type: 'info', text: 'Le chenal est dégagé ! Observez le passage du navire et son sillage.' };
-          state.m5Timer = setTimeout(() => {
-            state.m5Passed = true;
-            state.feedback = { type: 'success', text: 'Le navire a franchi le passage. Vous pouvez refermer le pont.' };
-            renderHud();
-          }, 6000);
-        } else if (m === 6) {
-          engine.setRaycastMode('none');
-          engine.flyTo('aerial');
-          state.m4TargetRot = state.m6.realign ? 0 : 90;
-          engine.setState({
-            signal: state.m6.verify ? 'green' : 'red',
-            barriers: !state.m6.verify,
-            lift: state.m6.untilt ? 0 : 1,
-            tilt: state.m6.untilt ? 0 : 1,
-            rot: state.m4TargetRot,
-            boat: 1,
-            flow: false,
-            cutaway: 0,
-            selectedMach: null,
-          });
-          state.feedback = {
-            type: 'info',
-            text: 'Ramenez le tablier à 0°, inversez le basculement et rétablissez la circulation.',
-          };
-        }
-      }
-
-      /* =========================================================================
-         6. RENDU DES ÉCRANS HUD
-         ========================================================================= */
-      function renderPistonSvg(p) {
-        const inY = (p / 100) * 34;
-        const outY = (p / 100) * 36;
-        return `
-          <svg viewBox="0 0 380 140" width="100%" height="100%" role="img" aria-label="Schéma piston hydraulique">
-            <path d="M 55 112 L 55 124 L 280 124 L 280 112" fill="none" stroke="#1e3a5f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M 55 112 L 55 124 L 280 124 L 280 112" fill="none" stroke="${p > 5 ? '#0ea5e9' : '#0369a1'}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="34" y="32" width="42" height="82" rx="4" fill="#0f172a" stroke="#475569" stroke-width="2"/>
-            <rect x="36" y="${54 + inY}" width="38" height="${Math.max(8, 58 - inY)}" fill="#0284c7" opacity="0.85"/>
-            <g transform="translate(0,${inY})">
-              <rect x="51" y="6" width="8" height="44" fill="#cbd5e1"/>
-              <rect x="37" y="48" width="36" height="9" rx="2" fill="#f59e0b"/>
-            </g>
-            <text x="55" y="137" text-anchor="middle" fill="#94a3b8" font-size="9">Petit piston</text>
-            ${
-              p > 5
-                ? `<path d="M 120 124 L 210 124" stroke="#bae6fd" stroke-width="2.5" stroke-dasharray="5 4"/>
-                   <polygon points="216,124 206,119 206,129" fill="#bae6fd"/>
-                   <text x="166" y="110" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-weight="600">Eau sous pression</text>`
-                : ''
-            }
-            <rect x="234" y="42" width="92" height="72" rx="4" fill="#0f172a" stroke="#475569" stroke-width="2"/>
-            <rect x="236" y="${88 - outY}" width="88" height="${24 + outY}" fill="#0284c7" opacity="0.9"/>
-            <g transform="translate(0,${-outY})">
-              <rect x="237" y="80" width="86" height="10" rx="2" fill="#f59e0b"/>
-              <rect x="272" y="46" width="16" height="34" fill="#e2e8f0"/>
-              <rect x="242" y="18" width="76" height="28" rx="3" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
-              <text x="280" y="36" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="600">Charge lourde</text>
-            </g>
-            <text x="280" y="137" text-anchor="middle" fill="#94a3b8" font-size="9">Vérin principal</text>
-          </svg>`;
-      }
-
-      function renderHud() {
-        if (state.mode === 'home') {
-          hudRoot.innerHTML = `
-            <main class="card hero-card interactive-box">
-              <div>
-                <p class="hero-subtitle">${APP_IDENTITY.subtitle}</p>
-                <h1 class="hero-title">${APP_IDENTITY.heroTitle}</h1>
-              </div>
-              <p class="hero-text">${APP_IDENTITY.heroText}</p>
-              <div class="btn-row">
-                <button type="button" class="btn-primary-green" id="home-learn">DÉCOUVRIR LE FONCTIONNEMENT</button>
-                <button type="button" class="btn-primary-orange" id="home-game">DEVENIR PONTIER</button>
-              </div>
-              <div class="hero-footer">
-                <div class="btn-row">
-                  <button type="button" class="text-link" id="home-explore">Explorer en 3D</button>
-                  <button type="button" class="text-link" id="home-roles">Les rôles des pontiers</button>
-                  <button type="button" class="text-link" id="home-facts">Le saviez-vous ?</button>
-                </div>
-                <strong style="color:#e2e8f0">${APP_IDENTITY.signatureHome}</strong>
-              </div>
-            </main>`;
-          document.getElementById('home-learn').onclick = () => {
-            audio.ensureActive();
-            updateAudioBtn();
-            state.learnIdx = 0;
-            state.learnPlaying = true;
-            setMode('learn');
-          };
-          document.getElementById('home-game').onclick = () => {
-            audio.ensureActive();
-            updateAudioBtn();
-            startNewGame();
-          };
-          document.getElementById('home-explore').onclick = () => {
-            audio.ensureActive();
-            updateAudioBtn();
-            setMode('explore');
-          };
-          document.getElementById('home-roles').onclick = () => openModal('roles');
-          document.getElementById('home-facts').onclick = () => openModal('facts');
-          return;
-        }
-
-        if (state.mode === 'learn') {
-          const step = SEQUENCE_STEPS[state.learnIdx];
-          const part = MACHINERY_PARTS[state.selectedMach];
-          hudRoot.innerHTML = `
-            <div class="top-info-row">
-              <div class="card caption-card interactive-box">
-                <div class="kicker">${step.seqTitle} · ${step.tag}</div>
-                <h2 class="card-title">${step.title}</h2>
-                <p class="card-body">${step.caption}</p>
-                ${step.note ? `<p class="card-note">${step.note}</p>` : ''}
-              </div>
-              ${
-                step.seq === 1
-                  ? `<div class="card inspector-card interactive-box">
-                      <div class="kicker">Repères visibles dans le port</div>
-                      <ul style="margin:0.4rem 0 0;padding-left:1.1rem;font-size:0.78rem;color:#cbd5e1;line-height:1.55">
-                        <li>Centre-ville (rive ouest)</li>
-                        <li>Quartier du Pollet (rive est)</li>
-                        <li>Le chenal et les quais</li>
-                        <li>Le pont Colbert fermé (~70 m)</li>
-                        <li>Les bateaux en attente</li>
-                      </ul>
-                    </div>`
-                  : step.seq === 2 && part
-                  ? `<div class="card inspector-card interactive-box">
-                      <div class="kicker">${part.tag} · Élément sélectionné</div>
-                      <h3 class="card-title">${part.name}</h3>
-                      <p style="margin:0.35rem 0 0;font-size:0.78rem;font-weight:600;color:#7dd3fc">${part.role}</p>
-                      <p class="card-note">${part.detail}</p>
-                    </div>`
-                  : ''
-              }
-            </div>
-
-            <div class="dock-wrap">
-              <button type="button" class="dock-toggle interactive-box" id="toggle-dock">
-                ${state.dockCollapsed ? '▲ Afficher les commandes' : '▼ Masquer les commandes'}
-              </button>
-              ${
-                state.dockCollapsed
-                  ? ''
-                  : `<div class="card dock-panel interactive-box">
-                      ${
-                        step.seq === 2
-                          ? `<div class="chip-row">
-                              <span style="font-size:0.75rem;color:#94a3b8">Organes :</span>
-                              ${MACHINERY_ORDER.map(
-                                (id) =>
-                                  `<button type="button" class="chip-btn ${state.selectedMach === id ? 'active' : ''}" data-mach="${id}">${MACHINERY_PARTS[id].shortLabel}</button>`
-                              ).join('')}
-                            </div>`
-                          : ''
-                      }
-                      ${
-                        step.seq === 4
-                          ? `<div class="piston-bench">
-                              <div class="piston-svg-wrap" id="piston-svg">${renderPistonSvg(state.demoPressure)}</div>
-                              <div style="display:flex;flex-direction:column;gap:0.55rem">
-                                <div style="display:flex;justify-content:space-between;font-size:0.78rem">
-                                  <span>Pression appliquée</span>
-                                  <strong class="mono-num" id="piston-val" style="color:#7dd3fc">${state.demoPressure} %</strong>
-                                </div>
-                                <input type="range" id="piston-range" min="0" max="100" value="${state.demoPressure}" aria-label="Pression hydraulique"/>
-                                <div class="btn-row">
-                                  <button type="button" class="btn-primary-green" id="piston-up" style="min-height:38px;flex:1">Pousser (+25%)</button>
-                                  <button type="button" class="btn-neutral" id="piston-zero" style="min-height:38px">Relâcher</button>
-                                </div>
-                              </div>
-                            </div>`
-                          : ''
-                      }
-                      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem">
-                        <div class="seg-group">
-                          <button type="button" class="seg-btn ${step.seq === 1 ? 'active' : ''}" data-seq="0">1. Découverte</button>
-                          <button type="button" class="seg-btn ${step.seq === 2 ? 'active' : ''}" data-seq="2">2. Machinerie</button>
-                          <button type="button" class="seg-btn ${step.seq === 3 ? 'active' : ''}" data-seq="4">3. Manœuvre</button>
-                          <button type="button" class="seg-btn ${step.seq === 4 ? 'active' : ''}" data-seq="10">4. Eau sous pression</button>
-                        </div>
-                        <div class="btn-row">
-                          <button type="button" class="btn-neutral" id="learn-prev" ${state.learnIdx === 0 ? 'disabled' : ''}>◀</button>
-                          <button type="button" class="btn-primary-green" id="learn-play" style="min-height:40px">${state.learnPlaying ? 'Pause' : 'Lecture'}</button>
-                          <button type="button" class="btn-neutral" id="learn-next" ${state.learnIdx === SEQUENCE_STEPS.length - 1 ? 'disabled' : ''}>▶</button>
-                          <button type="button" class="btn-primary-orange" id="learn-to-game" style="min-height:40px">Devenir pontier</button>
-                        </div>
-                      </div>
-                      <div class="progress-strip">
-                        <span class="mono-num">Étape ${state.learnIdx + 1}/${SEQUENCE_STEPS.length}</span>
-                        <div class="progress-bars">
-                          ${SEQUENCE_STEPS.map((_, i) => `<button type="button" class="progress-seg ${i === state.learnIdx ? 'current' : i < state.learnIdx ? 'done' : ''}" data-step="${i}" aria-label="Étape ${i + 1}"></button>`).join('')}
-                        </div>
-                      </div>
-                    </div>`
-              }
-            </div>`;
-
-          document.getElementById('toggle-dock').onclick = () => {
-            state.dockCollapsed = !state.dockCollapsed;
-            renderHud();
-          };
-          if (!state.dockCollapsed) {
-            document.querySelectorAll('[data-mach]').forEach((b) => {
-              b.onclick = () => {
-                state.selectedMach = b.dataset.mach;
-                engine.setState({ selectedMach: state.selectedMach });
-                engine.focusMachinery(state.selectedMach);
-                audio.playChime('confirm');
-                renderHud();
-              };
-            });
-            document.querySelectorAll('[data-seq]').forEach((b) => {
-              b.onclick = () => {
-                applyLearnStep(Number(b.dataset.seq));
-                renderHud();
-              };
-            });
-            document.querySelectorAll('[data-step]').forEach((b) => {
-              b.onclick = () => {
-                applyLearnStep(Number(b.dataset.step));
-                renderHud();
-              };
-            });
-            document.getElementById('learn-prev').onclick = () => {
-              applyLearnStep(Math.max(0, state.learnIdx - 1));
-              renderHud();
-            };
-            document.getElementById('learn-next').onclick = () => {
-              applyLearnStep(Math.min(SEQUENCE_STEPS.length - 1, state.learnIdx + 1));
-              renderHud();
-            };
-            document.getElementById('learn-play').onclick = () => {
-              state.learnPlaying = !state.learnPlaying;
-              applyLearnStep(state.learnIdx);
-              renderHud();
-            };
-            document.getElementById('learn-to-game').onclick = () => startNewGame();
-
-            const range = document.getElementById('piston-range');
-            if (range) {
-              const updateP = (val) => {
-                state.demoPressure = Math.max(0, Math.min(100, val));
-                range.value = String(state.demoPressure);
-                document.getElementById('piston-val').textContent = `${state.demoPressure} %`;
-                document.getElementById('piston-svg').innerHTML = renderPistonSvg(state.demoPressure);
-                engine.setState({
-                  flow: state.demoPressure > 5,
-                  lift: state.demoPressure / 100,
-                  tilt: Math.max(0, (state.demoPressure - 30) / 70),
-                });
-              };
-              range.oninput = (e) => updateP(Number(e.target.value));
-              document.getElementById('piston-up').onclick = () => updateP(state.demoPressure + 25);
-              document.getElementById('piston-zero').onclick = () => updateP(0);
-            }
-          }
-          return;
-        }
-
-        if (state.mode === 'explore') {
-          const vp = EXPLORATION_VIEWPOINTS[state.exploreVp];
-          const part = MACHINERY_PARTS[state.selectedMach];
-          hudRoot.innerHTML = `
-            <div class="top-info-row">
-              <div class="card caption-card interactive-box">
-                <div class="kicker">Exploration libre 3D · Point de vue ${vp.index}/7</div>
-                <h2 class="card-title">${vp.title}</h2>
-                <p class="card-body">${vp.desc}</p>
-                <p class="card-note">${vp.detail}</p>
-              </div>
-              ${
-                vp.cutaway && part
-                  ? `<div class="card inspector-card interactive-box">
-                      <div class="kicker">${part.tag} · Coupe technique</div>
-                      <h3 class="card-title">${part.name}</h3>
-                      <p style="margin:0.35rem 0 0;font-size:0.78rem;font-weight:600;color:#7dd3fc">${part.role}</p>
-                      <p class="card-note">${part.detail}</p>
-                    </div>`
-                  : ''
-              }
-            </div>
-            <div class="dock-wrap">
-              <button type="button" class="dock-toggle interactive-box" id="toggle-dock">
-                ${state.dockCollapsed ? '▲ Afficher les points de vue' : '▼ Masquer les points de vue'}
-              </button>
-              ${
-                state.dockCollapsed
-                  ? ''
-                  : `<div class="card dock-panel interactive-box">
-                      ${
-                        vp.cutaway
-                          ? `<div class="chip-row">
-                              <span style="font-size:0.75rem;color:#94a3b8">Machinerie :</span>
-                              ${MACHINERY_ORDER.map(
-                                (id) =>
-                                  `<button type="button" class="chip-btn ${state.selectedMach === id ? 'active' : ''}" data-mach="${id}">${MACHINERY_PARTS[id].shortLabel}</button>`
-                              ).join('')}
-                            </div>`
-                          : ''
-                      }
-                      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem">
-                        <div class="btn-row" style="gap:0.4rem">
-                          ${EXPLORATION_VIEWPOINTS.map(
-                            (v, i) =>
-                              `<button type="button" class="chip-btn ${i === state.exploreVp ? 'active' : ''}" data-vp="${i}">${v.index}. ${v.title.replace('Vue ', '')}</button>`
-                          ).join('')}
-                        </div>
-                        <button type="button" class="${state.exploreOpen ? 'btn-primary-orange' : 'btn-primary-green'}" id="exp-toggle-bridge" style="min-height:38px">
-                          ${state.exploreOpen ? 'Refermer le pont (0°)' : 'Ouvrir le pont (90°)'}
-                        </button>
-                      </div>
-                    </div>`
-              }
-            </div>`;
-          document.getElementById('toggle-dock').onclick = () => {
-            state.dockCollapsed = !state.dockCollapsed;
-            renderHud();
-          };
-          if (!state.dockCollapsed) {
-            document.querySelectorAll('[data-vp]').forEach((b) => {
-              b.onclick = () => {
-                applyExploreVp(Number(b.dataset.vp));
-                renderHud();
-              };
-            });
-            document.querySelectorAll('[data-mach]').forEach((b) => {
-              b.onclick = () => {
-                state.selectedMach = b.dataset.mach;
-                engine.setState({ selectedMach: state.selectedMach });
-                engine.focusMachinery(state.selectedMach);
-                renderHud();
-              };
-            });
-            document.getElementById('exp-toggle-bridge').onclick = () => {
-              state.exploreOpen = !state.exploreOpen;
-              applyExploreVp(state.exploreVp);
-              renderHud();
-            };
-          }
-          return;
-        }
-
-        if (state.mode === 'game') {
-          const m = state.mission;
-          const lmOrder = ['bateau', 'pont', 'voies', 'chenal'];
-          const m1Done = lmOrder.every((id) => state.foundLandmarks.includes(id));
-          const m2Done = state.m2.signal && state.m2.vehicles && state.m2.pedestrians && state.m2.barriers;
-          const m3Done = state.m3.tilt;
-          const titles = {
-            1: 'Mission 1 – Observer le port',
-            2: 'Mission 2 – Préparer la fermeture à la circulation',
-            3: 'Mission 3 – Libérer le pont',
-            4: 'Mission 4 – Faire tourner le pont',
-            5: 'Mission 5 – Laisser passer le bateau',
-            6: 'Mission 6 – Refermer le pont',
-          };
-
-          hudRoot.innerHTML = `
-            <div class="top-info-row">
-              <div class="card caption-card interactive-box">
-                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.3rem">
-                  <span class="kicker" style="margin:0">Mission ${m}/6 · ${state.difficulty === 'decouverte' ? 'Mode Découverte' : 'Mode Simulation'}</span>
-                  <div class="seg-group" style="padding:0.15rem">
-                    <button type="button" class="seg-btn ${state.difficulty === 'decouverte' ? 'active' : ''}" id="diff-dec">Découverte</button>
-                    <button type="button" class="seg-btn ${state.difficulty === 'simulation' ? 'active' : ''}" id="diff-sim">Simulation</button>
-                  </div>
-                </div>
-                <h2 class="card-title">${titles[m]}</h2>
-                <div class="feedback-box ${state.feedback.type}">${state.feedback.text}</div>
-              </div>
-              ${
-                m === 1 && state.selectedLandmark
-                  ? `<div class="card inspector-card interactive-box">
-                      <div class="kicker" style="color:#7dd3fc">Élément identifié</div>
-                      <h3 class="card-title">${LANDMARKS[state.selectedLandmark].title}</h3>
-                      <p class="card-body">${LANDMARKS[state.selectedLandmark].role}</p>
-                      <p class="card-note">${LANDMARKS[state.selectedLandmark].fact}</p>
-                    </div>`
-                  : ''
-              }
-            </div>
-
-            <div class="dock-wrap">
-              <button type="button" class="dock-toggle interactive-box" id="toggle-dock">
-                ${state.dockCollapsed ? '▲ Afficher le pupitre' : '▼ Masquer le pupitre'}
-              </button>
-              ${
-                state.dockCollapsed
-                  ? ''
-                  : `<div class="card dock-panel interactive-box">
-                      ${
-                        m === 1
-                          ? `<div class="grid-4">
-                              ${lmOrder
-                                .map((id) => {
-                                  const f = state.foundLandmarks.includes(id);
-                                  return `<button type="button" class="btn-neutral ${f ? 'btn-done' : ''}" data-lm="${id}">${LANDMARKS[id].title} ${f ? '✓' : ''}</button>`;
-                                })
-                                .join('')}
-                            </div>
-                            <div style="display:flex;justify-content:flex-end">
-                              <button type="button" class="btn-primary-green" id="m1-next" ${m1Done ? '' : 'disabled'}>Passer à la fermeture →</button>
-                            </div>`
-                          : ''
-                      }
-                      ${
-                        m === 2
-                          ? `<div class="grid-4">
-                              <button type="button" class="${state.m2.signal ? 'btn-neutral btn-done-red' : 'btn-primary-orange'}" id="m2-sig">${state.m2.signal ? 'Feux au rouge ✓' : 'Signalisation lumineuse'}</button>
-                              <button type="button" class="btn-neutral ${state.m2.vehicles ? 'btn-done' : ''}" id="m2-veh">${state.m2.vehicles ? 'Véhicules stoppés ✓' : 'Accès véhicules'}</button>
-                              <button type="button" class="btn-neutral ${state.m2.pedestrians ? 'btn-done' : ''}" id="m2-ped">${state.m2.pedestrians ? 'Piétons stoppés ✓' : 'Accès piétons'}</button>
-                              <button type="button" class="${state.m2.barriers ? 'btn-neutral btn-done' : 'btn-primary-red'}" id="m2-bar">${state.m2.barriers ? 'Barrières fermées ✓' : 'Fermer les barrières'}</button>
-                            </div>
-                            <div style="display:flex;justify-content:flex-end">
-                              <button type="button" class="btn-primary-green" id="m2-next" ${m2Done ? '' : 'disabled'}>Accéder à la machinerie →</button>
-                            </div>`
-                          : ''
-                      }
-                      ${
-                        m === 3
-                          ? state.difficulty === 'decouverte'
-                            ? `<div class="btn-row">
-                                <button type="button" class="${m3Done ? 'btn-neutral btn-done' : 'btn-primary-orange'}" id="m3-dec-btn" style="flex:1">${m3Done ? 'Pont libéré et basculé sur les galets ✓' : 'Libérer les appuis et basculer sur les galets'}</button>
-                                <button type="button" class="btn-primary-green" id="m3-next" ${m3Done ? '' : 'disabled'}>Passer à la rotation →</button>
-                              </div>`
-                            : `<div class="grid-3">
-                                <button type="button" class="${state.m3.pressure ? 'btn-neutral btn-done' : 'btn-primary-orange'}" id="m3-p">1. Eau sous pression ${state.m3.pressure ? '✓' : ''}</button>
-                                <button type="button" class="btn-neutral ${state.m3.lift ? 'btn-done' : ''}" id="m3-l">2. Soulever le pivot ${state.m3.lift ? '✓' : ''}</button>
-                                <button type="button" class="btn-neutral ${state.m3.tilt ? 'btn-done' : ''}" id="m3-t">3. Basculer sur galets ${state.m3.tilt ? '✓' : ''}</button>
-                              </div>
-                              <div style="display:flex;justify-content:flex-end">
-                                <button type="button" class="btn-primary-green" id="m3-next" ${m3Done ? '' : 'disabled'}>Passer à la rotation →</button>
-                              </div>`
-                          : ''
-                      }
-                      ${
-                        m === 4
-                          ? `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem">
-                              <div class="btn-row">
-                                <button type="button" class="chip-btn" data-cam="aerial">Vue aérienne</button>
-                                <button type="button" class="chip-btn" data-cam="pollet">Pollet</button>
-                                <button type="button" class="chip-btn" data-cam="cabine">Cabine</button>
-                              </div>
-                              <div class="mono-num" style="font-weight:700;color:#fcd34d">Angle : <span id="live-angle">${Math.round(state.angleDeg)}°</span> / 90°</div>
-                            </div>
-                            <div class="btn-row">
-                              <button type="button" class="btn-primary-orange" id="m4-hold" style="flex:1">${state.m4TargetRot >= 90 ? 'Pont ouvert à 90° ✓' : 'Maintenir appuyé pour faire pivoter (0° → 90°)'}</button>
-                              <button type="button" class="btn-primary-green" id="m4-next" ${state.m4TargetRot >= 88 ? '' : 'disabled'}>Laisser passer le bateau →</button>
-                            </div>`
-                          : ''
-                      }
-                      ${
-                        m === 5
-                          ? `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem">
-                              <span style="font-size:0.85rem;color:#bae6fd">${state.m5Passed ? 'Passage du navire terminé dans le chenal.' : 'Passage du navire en cours vers le bassin…'}</span>
-                              <button type="button" class="btn-primary-green" id="m5-next" ${state.m5Passed ? '' : 'disabled'}>Refermer le pont →</button>
-                            </div>`
-                          : ''
-                      }
-                      ${
-                        m === 6
-                          ? `<div style="display:flex;justify-content:space-between;font-size:0.78rem;color:#cbd5e1">
-                              <span>Alignement du tablier</span>
-                              <strong class="mono-num" style="color:#fcd34d" id="live-angle">${Math.round(state.angleDeg)}°</strong>
-                            </div>
-                            <div class="grid-3">
-                              <button type="button" class="${state.m6.realign ? 'btn-neutral btn-done' : 'btn-primary-orange'}" id="m6-hold" ${state.m6.realign ? 'disabled' : ''}>${state.m6.realign ? '1. Réaligné à 0° ✓' : '1. Maintenir pour ramener à 0°'}</button>
-                              <button type="button" class="btn-neutral ${state.m6.untilt ? 'btn-done' : ''}" id="m6-untilt" ${!state.m6.realign || state.m6.untilt ? 'disabled' : ''}>2. Caler sur les appuis ${state.m6.untilt ? '✓' : ''}</button>
-                              <button type="button" class="${state.m6.verify ? 'btn-neutral btn-done' : 'btn-primary-green'}" id="m6-verify" ${!state.m6.untilt || state.m6.verify ? 'disabled' : ''}>3. Rétablir la circulation ${state.m6.verify ? '✓' : ''}</button>
-                            </div>
-                            ${
-                              state.m6.verify
-                                ? `<div style="display:flex;justify-content:flex-end"><button type="button" class="btn-primary-orange" id="m6-finish">Terminer la manœuvre →</button></div>`
-                                : ''
-                            }`
-                          : ''
-                      }
-                      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;padding-top:0.5rem;border-top:1px solid var(--border-hair)">
-                        <div class="btn-row" style="gap:0.3rem">
-                          <span style="font-size:0.72rem;color:#94a3b8">Revoir :</span>
-                          ${[1, 2, 3, 4, 5, 6].map((n) => `<button type="button" class="chip-btn mono-num ${m === n ? 'active' : ''}" data-gm="${n}">M${n}</button>`).join('')}
-                        </div>
-                        <button type="button" class="btn-neutral" id="game-restart" style="min-height:34px;font-size:0.74rem">Recommencer</button>
-                      </div>
-                    </div>`
-              }
-            </div>`;
-
-          document.getElementById('toggle-dock').onclick = () => {
-            state.dockCollapsed = !state.dockCollapsed;
-            renderHud();
-          };
-          document.getElementById('diff-dec').onclick = () => {
-            state.difficulty = 'decouverte';
-            applyMission(state.mission);
-            renderHud();
-          };
-          document.getElementById('diff-sim').onclick = () => {
-            state.difficulty = 'simulation';
-            applyMission(state.mission);
-            renderHud();
-          };
-
-          if (!state.dockCollapsed) {
-            document.querySelectorAll('[data-gm]').forEach((b) => {
-              b.onclick = () => {
-                applyMission(Number(b.dataset.gm));
-                renderHud();
-              };
-            });
-            document.getElementById('game-restart').onclick = () => startNewGame();
-
-            if (m === 1) {
-              document.querySelectorAll('[data-lm]').forEach((b) => {
-                b.onclick = () => {
-                  const id = b.dataset.lm;
-                  state.selectedLandmark = id;
-                  if (!state.foundLandmarks.includes(id)) state.foundLandmarks.push(id);
-                  audio.playChime('confirm');
-                  renderHud();
-                };
-              });
-              document.getElementById('m1-next').onclick = () => {
-                applyMission(2);
-                renderHud();
-              };
-            } else if (m === 2) {
-              document.getElementById('m2-sig').onclick = () => {
-                state.m2.signal = true;
-                audio.playChime('warning');
-                engine.setState({ signal: 'red' });
-                state.feedback = { type: 'success', text: 'Signalisation passée au rouge.' };
-                renderHud();
-              };
-              document.getElementById('m2-veh').onclick = () => {
-                if (!state.m2.signal) {
-                  audio.playChime('error');
-                  state.feedback = { type: 'warning', text: 'Ordre incorrect : passez d’abord la signalisation lumineuse au rouge.' };
-                  renderHud();
-                  return;
-                }
-                state.m2.vehicles = true;
-                audio.playChime('confirm');
-                state.feedback = { type: 'success', text: 'Accès véhicules interrompu.' };
-                renderHud();
-              };
-              document.getElementById('m2-ped').onclick = () => {
-                if (!state.m2.signal) {
-                  audio.playChime('error');
-                  state.feedback = { type: 'warning', text: 'Ordre incorrect : prévenez d’abord les usagers avec les feux.' };
-                  renderHud();
-                  return;
-                }
-                state.m2.pedestrians = true;
-                audio.playChime('confirm');
-                state.feedback = { type: 'success', text: 'Accès piétons sécurisé.' };
-                renderHud();
-              };
-              document.getElementById('m2-bar').onclick = () => {
-                if (!state.m2.signal || !state.m2.vehicles || !state.m2.pedestrians) {
-                  audio.playChime('error');
-                  state.feedback = {
-                    type: 'warning',
-                    text: 'Fermez d’abord la signalisation et les accès véhicules/piétons avant d’abaisser les barrières.',
-                  };
-                  renderHud();
-                  return;
-                }
-                state.m2.barriers = true;
-                audio.playChime('confirm');
-                engine.setState({ barriers: true });
-                state.feedback = { type: 'success', text: 'Barrières fermées : le pont peut être libéré !' };
-                renderHud();
-              };
-              document.getElementById('m2-next').onclick = () => {
-                applyMission(3);
-                renderHud();
-              };
-            } else if (m === 3) {
-              if (state.difficulty === 'decouverte') {
-                document.getElementById('m3-dec-btn').onclick = () => {
-                  state.m3 = { pressure: true, lift: true, tilt: true };
-                  audio.playChime('confirm');
-                  engine.setState({ flow: true, lift: 1, tilt: 1, selectedMach: 'basculement' });
-                  state.feedback = { type: 'success', text: 'Appuis libérés et basculement effectué sur les galets.' };
-                  renderHud();
-                };
-              } else {
-                document.getElementById('m3-p').onclick = () => {
-                  state.m3.pressure = true;
-                  audio.playChime('confirm');
-                  engine.setState({ flow: true, selectedMach: 'circuits' });
-                  state.feedback = { type: 'success', text: 'Eau sous pression dans les conduites !' };
-                  renderHud();
-                };
-                document.getElementById('m3-l').onclick = () => {
-                  if (!state.m3.pressure) {
-                    audio.playChime('error');
-                    state.feedback = { type: 'warning', text: 'Mettez d’abord l’eau sous pression.' };
-                    renderHud();
-                    return;
-                  }
-                  state.m3.lift = true;
-                  audio.playChime('confirm');
-                  engine.setState({ lift: 1, selectedMach: 'pivot' });
-                  state.feedback = { type: 'success', text: 'Pivot soulevé : appuis déchargés.' };
-                  renderHud();
-                };
-                document.getElementById('m3-t').onclick = () => {
-                  if (!state.m3.lift) {
-                    audio.playChime('error');
-                    state.feedback = { type: 'warning', text: 'Soulevez d’abord le pivot central.' };
-                    renderHud();
-                    return;
-                  }
-                  state.m3.tilt = true;
-                  audio.playChime('confirm');
-                  engine.setState({ tilt: 1, selectedMach: 'galets' });
-                  state.feedback = { type: 'success', text: 'Basculement sur les galets réussi !' };
-                  renderHud();
-                };
-              }
-              document.getElementById('m3-next').onclick = () => {
-                applyMission(4);
-                renderHud();
-              };
-            } else if (m === 4) {
-              document.querySelectorAll('[data-cam]').forEach((b) => (b.onclick = () => engine.flyTo(b.dataset.cam)));
-              const hold = document.getElementById('m4-hold');
-              const startOpen = () => {
-                clearInterval(state.holdTimer);
-                state.holdTimer = setInterval(() => {
-                  state.m4TargetRot = Math.min(90, state.m4TargetRot + 3);
-                  engine.setState({ rot: state.m4TargetRot, flow: state.m4TargetRot < 90 });
-                  if (state.m4TargetRot >= 90) {
-                    clearInterval(state.holdTimer);
-                    audio.playChime('confirm');
-                    state.feedback = { type: 'success', text: 'Pont ouvert à 90° ! Chenal dégagé.' };
-                    renderHud();
-                  }
-                }, 55);
-              };
-              const stopHold = () => {
-                clearInterval(state.holdTimer);
-                engine.setState({ flow: false });
-              };
-              hold.onpointerdown = startOpen;
-              hold.onpointerup = stopHold;
-              hold.onpointerleave = stopHold;
-              hold.onpointercancel = stopHold;
-              document.getElementById('m4-next').onclick = () => {
-                applyMission(5);
-                renderHud();
-              };
-            } else if (m === 5) {
-              document.getElementById('m5-next').onclick = () => {
-                applyMission(6);
-                renderHud();
-              };
-            } else if (m === 6) {
-              const hold6 = document.getElementById('m6-hold');
-              const startClose = () => {
-                clearInterval(state.holdTimer);
-                state.holdTimer = setInterval(() => {
-                  state.m4TargetRot = Math.max(0, state.m4TargetRot - 3);
-                  engine.setState({ rot: state.m4TargetRot, flow: state.m4TargetRot > 0 });
-                  if (state.m4TargetRot <= 0) {
-                    clearInterval(state.holdTimer);
-                    state.m6.realign = true;
-                    audio.playChime('confirm');
-                    state.feedback = { type: 'success', text: 'Pont réaligné à 0°.' };
-                    renderHud();
-                  }
-                }, 55);
-              };
-              const stopHold = () => {
-                clearInterval(state.holdTimer);
-                engine.setState({ flow: false });
-              };
-              hold6.onpointerdown = startClose;
-              hold6.onpointerup = stopHold;
-              hold6.onpointerleave = stopHold;
-              hold6.onpointercancel = stopHold;
-              document.getElementById('m6-untilt').onclick = () => {
-                state.m6.untilt = true;
-                audio.playChime('confirm');
-                engine.setState({ tilt: 0, lift: 0, flow: false });
-                state.feedback = { type: 'success', text: 'Opérations inverses effectuées : appuis calés.' };
-                renderHud();
-              };
-              document.getElementById('m6-verify').onclick = () => {
-                state.m6.verify = true;
-                audio.playChime('confirm');
-                engine.setState({ barriers: false, signal: 'green' });
-                state.feedback = { type: 'success', text: 'Circulation rétablie sur le pont Colbert !' };
-                renderHud();
-              };
-              const fin = document.getElementById('m6-finish');
-              if (fin) fin.onclick = () => setMode('final');
-            }
-          }
-          return;
-        }
-
-        if (state.mode === 'final') {
-          hudRoot.innerHTML = `
-            <main class="card hero-card interactive-box" style="border-color:rgba(52,211,153,0.45)">
-              <div class="kicker" style="color:#6ee7b7">Manœuvre simulée accomplie · Port de Dieppe</div>
-              <h2 class="hero-title" style="font-size:1.85rem">Félicitations, pontier !</h2>
-              <p class="hero-text">${APP_IDENTITY.finalMessage}</p>
-              <p style="margin:0;font-size:0.86rem;font-weight:700;color:#fcd34d">${APP_IDENTITY.signatureFinal}</p>
-              <div class="btn-row">
-                <button type="button" class="btn-primary-green" id="fin-restart">RECOMMENCER LA MANŒUVRE</button>
-                <button type="button" class="btn-primary-orange" id="fin-mach">REVOIR LA MACHINERIE</button>
-                <button type="button" class="btn-neutral" id="fin-home">RETOUR À L'ACCUEIL</button>
-              </div>
-            </main>`;
-          document.getElementById('fin-restart').onclick = () => startNewGame();
-          document.getElementById('fin-mach').onclick = () => {
-            state.learnIdx = 2;
-            state.learnPlaying = true;
-            setMode('learn');
-          };
-          document.getElementById('fin-home').onclick = () => setMode('home');
-        }
-      }
-
-      /* =========================================================================
-         7. MODALE RÔLES & CURIOSITÉS + NAVIGATION GLOBALE
-         ========================================================================= */
-      const modal = document.getElementById('knowledge-modal');
-      const modalContent = document.getElementById('modal-content');
-      const tabRoles = document.getElementById('tab-roles');
-      const tabFacts = document.getElementById('tab-facts');
-
-      function openModal(tab) {
-        modal.classList.add('open');
-        tabRoles.classList.toggle('active', tab === 'roles');
-        tabFacts.classList.toggle('active', tab === 'facts');
-
-        if (tab === 'roles') {
-          modalContent.innerHTML = `
-            <div>
-              <h2 class="card-title" style="font-size:1.35rem">Les métiers du pont Colbert</h2>
-              <p class="card-body">Faire pivoter un ouvrage de plus de 800 tonnes demande une coordination humaine constante, une connaissance précise de la mécanique hydraulique et le respect strict des consignes de sécurité.</p>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.85rem">
-              ${ROLES_DATA.map(
-                (r) => `<div class="info-item">
-                  <div class="kicker">Fonction historique documentée · ${r.loc}</div>
-                  <h3 class="card-title">${r.title}</h3>
-                  <p class="card-body">${r.desc}</p>
-                </div>`
-              ).join('')}
-            </div>
-            <div class="info-item" style="border-color:rgba(245,158,11,0.4)">
-              <strong style="font-size:0.82rem;color:#fcd34d">Note pédagogique :</strong>
-              <span style="font-size:0.8rem;color:#cbd5e1"> ce mini-jeu constitue une découverte ludique et simplifiée. Il ne représente ni une formation professionnelle ni les procédures opérationnelles réelles du port de Dieppe.</span>
-            </div>`;
-        } else {
-          modalContent.innerHTML = `
-            <div>
-              <h2 class="card-title" style="font-size:1.35rem">Le saviez-vous ? Repères historiques et curiosités</h2>
-              <p class="card-body">Éléments documentés sur l’histoire, les dimensions et la machinerie du pont Colbert de Dieppe.</p>
-            </div>
-            ${CURIOSITES_DATA.map(
-              (c, i) => `<div class="info-item">
-                <div class="kicker">0${i + 1}.</div>
-                <h3 class="card-title">${c.title}</h3>
-                <p class="card-body">${c.fact}</p>
-              </div>`
-            ).join('')}`;
-        }
-      }
-
-      document.getElementById('modal-close').onclick = () => modal.classList.remove('open');
-      modal.onclick = (e) => {
-        if (e.target === modal) modal.classList.remove('open');
-      };
-      tabRoles.onclick = () => openModal('roles');
-      tabFacts.onclick = () => openModal('facts');
-
-      function updateAudioBtn() {
-        audioLabel.textContent = audio.isEnabled() ? 'Son actif' : 'Son coupé';
-      }
-
-      btnAudio.onclick = () => {
-        audio.toggle();
-        updateAudioBtn();
-      };
-
-      document.querySelector('[data-action="go-home"]').onclick = () => setMode('home');
-      document.querySelectorAll('[data-nav]').forEach((b) => {
-        b.onclick = () => {
-          audio.ensureActive();
-          updateAudioBtn();
-          if (b.dataset.nav === 'learn') {
-            state.learnIdx = 0;
-            state.learnPlaying = true;
-            setMode('learn');
-          } else if (b.dataset.nav === 'game') {
-            startNewGame();
-          } else {
-            setMode('explore');
-          }
-        };
-      });
-      document.querySelectorAll('[data-modal]').forEach((b) => {
-        b.onclick = () => openModal(b.dataset.modal);
-      });
-
-      // Démarrage initial sur l'écran d'accueil
-      setMode('home');
+      runSequenceStep(0);
       })().catch((err) => {
         console.error(err);
-        const hud = document.getElementById('hud-root');
-        if (hud) {
-          hud.innerHTML =
-            '<div class="card hero-card interactive-box"><h2 class="card-title">Erreur de chargement 3D</h2><p class="card-body">Impossible de charger le moteur 3D Three.js. Vérifiez votre connexion Internet ou l’accélération matérielle du navigateur.</p></div>';
-        }
       });
     </script>
   </body>
